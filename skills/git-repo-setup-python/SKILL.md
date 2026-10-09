@@ -25,8 +25,8 @@ unless Node is already first-class).
    **One formatter + linter.** If none, add Ruff. Do not add Ruff next to
    Black or flake8.
 
-Polyglot: also apply the Go or TypeScript overlay. One `lefthook.yml`, one
-Justfile.
+Polyglot: also apply the Go, TypeScript, or Rust overlay. One
+`lefthook.yml`, one Justfile.
 
 ## 2026 Python defaults
 

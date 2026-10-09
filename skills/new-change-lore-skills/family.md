@@ -44,10 +44,10 @@ a planned phase of a new skill.
 ## New domain
 
 The overlay table below is this repo's **current** stack. A skill that
-is not Go, TypeScript, Python, CSS, Encore, Temporal, Svelte, Django,
-FastAPI, NestJS, or career copy does **not** hang under `go-idioms`.
-It is a hub, a lone playbook, or the start of a new family. Career
-copy hangs under `customize-cv`.
+is not Go, TypeScript, Python, Rust, CSS, Encore, Temporal, Svelte,
+Django, FastAPI, NestJS, or career copy does **not** hang under
+`go-idioms`. It is a hub, a lone playbook, or the start of a new
+family. Career copy hangs under `customize-cv`.
 
 | Situation | Do |
 | --- | --- |
@@ -63,18 +63,20 @@ It is not an overlay on `encore-go`. A later
 
 ## Overlay family (current stack)
 
-Do not invent a parallel `go-idioms`, a second `encore-go`, a second
-`svelte`, a second `django` / `fastapi` / `nestjs`, or a second
-`customize-cv`. Find the cell. Add a child. Point both ways.
+Do not invent a parallel `go-idioms`, a second `rust-idioms`, a second
+`encore-go`, a second `svelte`, a second `django` / `fastapi` /
+`nestjs`, or a second `customize-cv`. Find the cell. Add a child.
+Point both ways.
 
 | Skill | Kind | Parent | Overrides / fills |
 | --- | --- | --- | --- |
 | `new-change-lore-skills` | authoring | Cursor `create-skill` | House voice. Not a fork of create-skill. |
-| `conventional-commits` | vendor overlay | `conventional-commit-message` (install, don't copy) | Go/Python/TS scopes, HEREDOC, no Node on Go/Python |
+| `conventional-commits` | vendor overlay | `conventional-commit-message` (install, don't copy) | Go/Python/TS/Rust scopes, HEREDOC, no Node on Go/Python/Rust |
 | `git-repo-setup` | hub | — | Kit: init, Lefthook, mise, just/Make, ignore, debugger policy |
 | `git-repo-setup-go` | language overlay | `git-repo-setup` | Go commands + Delve JSON |
 | `git-repo-setup-typescript` | language overlay | `git-repo-setup` | Biome/tsc/vitest + Node / Next / SvelteKit / Expo JSON |
 | `git-repo-setup-python` | language overlay | `git-repo-setup` | uv/ruff/pytest + debugpy JSON |
+| `git-repo-setup-rust` | language overlay | `git-repo-setup` | rustfmt/clippy/cargo test + CodeLLDB JSON |
 | `create-readme-and-other-markdown-documentation` | workflow / playbook | — | README and other Markdown. Kit still owns bootstrap existence |
 | `source-of-truth` | workflow / playbook | — | One writer per fact. GET hits one store. |
 | `data-modeling` | workflow / playbook | — | Logical schema. JSONB is a sealed snapshot. |
@@ -91,6 +93,12 @@ Do not invent a parallel `go-idioms`, a second `encore-go`, a second
 | `go-idioms` | language | — | Go 1.18–1.27 + 2024–2026 flatten layout |
 | `typescript-idioms` | language | — | TypeScript 5–7 + 2024–2026 flatten layout |
 | `python-idioms` | language | — | Python 3.10–3.15 + 2024–2026 flatten layout |
+| `rust-idioms` | language | — | Rust 1.56–1.99 + 2024–2026 flatten layout |
+| `rust-100-mistakes-avoid` | domain overlay | `rust-idioms` | Still-in-force mistakes. Not language-fixed rows. |
+| `rust-unit-tests` | domain overlay | `rust-idioms` | Tables, tokio::test, what to skip. |
+| `rust-backend` | domain overlay | `rust-idioms` | Inside a service. sqlx default; honor Diesel. |
+| `rust-ddd` | domain overlay | `rust-backend` | Aggregates. Default is no. |
+| `rust-mono-repo` | domain overlay | `rust-idioms` | How many `Cargo.toml`. Workspace only when earned. |
 | `django` | platform | `python-idioms` | Pin, forms vs `save`, bulk vs signals. Not a DRF dump |
 | `django-app-structure` | app-structure | `django` | `manage.py` / apps. Coding stays in `django` |
 | `fastapi` | platform | `python-idioms` | Pin, `Depends` vs transaction, lifespan. Not a Starlette pin |
@@ -130,6 +138,8 @@ Stop-and-follow (already in the tree → that skill, not a new one):
 | `encore.app` + `next` | Encore skills for the API; Next `AGENTS.md` + `vercel/next.js` for the UI |
 | Several `go.mod` / `go.work` | `go-mono-repo` |
 | Several `package.json` / `pnpm-workspace.yaml` / `turbo.json` / `nx.json` | `typescript-mono-repo` |
+| `Cargo.toml` / `*.rs` (coding) | `rust-idioms`. Kit: `git-repo-setup-rust` |
+| Several `Cargo.toml` / `[workspace]` | `rust-mono-repo` |
 | `next` + `expo` in one repo | `typescript-mono-repo`; coding stays Next `AGENTS.md` + `expo/skills` |
 | Commit message / squash PR title | `conventional-commits` (official skill first) |
 | Hooks, mise, just, `launch.json`, Zed debugger | `git-repo-setup` + language overlay |
@@ -164,11 +174,11 @@ Directory = YAML `name`. Lowercase hyphens. Max 64 chars.
 
 | Pattern | Example | Not |
 | --- | --- | --- |
-| Durable noun | `go-idioms`, `python-idioms`, `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | `go-2026`, `svelte-typescript` |
+| Durable noun | `go-idioms`, `python-idioms`, `rust-idioms`, `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | `go-2026`, `rust-2026`, `svelte-typescript` |
 | Pipeline | `requirement-to-architecture-to-design` | `rta`, `design-2026`, `helper` |
 | Hub | `git-repo-setup` | `git-kit`, `repo-helpers` |
-| Hub + facet | `git-repo-setup-go`, `customize-cv-freelance` | `go-git-hooks` (hides the hub) |
-| Domain overlay | `go-unit-tests`, `typescript-unit-tests`, `go-backend`, `go-ddd`, `typescript-mono-repo` | Fusing into the parent |
+| Hub + facet | `git-repo-setup-go`, `git-repo-setup-rust`, `customize-cv-freelance` | `go-git-hooks` (hides the hub) |
+| Domain overlay | `go-unit-tests`, `typescript-unit-tests`, `rust-unit-tests`, `go-backend`, `rust-backend`, `go-ddd`, `typescript-mono-repo` | Fusing into the parent |
 | Avoid catalog | `go-100-mistakes-avoid` | `go-mistakes` (vague) |
 | App-structure | `encore-go-app-structure`, `sveltekit-app-structure`, `django-app-structure`, `nestjs-app-structure` | `encore-go-layout`, `svelte-ui-kit-typescript` |
 | Combined | `encore-temporal-go-app-structure` | Stuffing B into A's file |
@@ -195,12 +205,13 @@ here too.
    | github/gitignore, Lefthook, mise, just docs | File bodies and pin commands | A second hook runner |
    | Svelte `kit/project-structure`, `sv create` | `src/routes`, `src/lib`, `#lib` on Kit 3 | Plugin runes catalog; Kit 2 `$lib` copied onto a 3.x pin |
 | web.dev Baseline, MDN CSS | Baseline-gated nesting, color, motion, anchors | A Sass 7-1 tree; a Tailwind encyclopedia |
+| Cargo book workspaces, edition guide, `cargo clippy --fix` | pin, edition, workspace inherit | A Clippy lint dump; hexagonal trees |
 
    A playbook: name the method (C4, ADR template, a named case study).
    Leave the vendor encyclopedia and the blog's folder schema.
 
 3. **Version-gate on the pin** (code skills). Teach versions that exist.
-   Do not bump `go.mod` / `typescript` / the SDK to unlock a line.
+   Do not bump `go.mod` / `typescript` / `rust-version` / the SDK to unlock a line.
    Playbooks: do not bump the chosen method to unlock a fashion.
 4. **Write the modern form the first time.** Do not emit the old form
    and wait for a fixer.
@@ -257,6 +268,8 @@ pass on those names.
 | This repo `django` / `django-app-structure` | Django pin, ORM lifecycle, `startproject` tree | A skills.sh Django pack; DRF dump unasked |
 | This repo `fastapi` | FastAPI pin, lifespan, `Depends` vs transaction | A Starlette pin next to FastAPI; a FastAPI dump |
 | This repo `nestjs` / `nestjs-app-structure` | Nest pin, pipes vs DB, module tree | A skills.sh Nest pack; Nest on a 40-line worker |
+| This repo `rust-idioms` / `rust-backend` / `rust-mono-repo` | Rust pin, sqlx/Diesel, workspace | A Clippy encyclopedia; hexagonal `domain/` as default |
+| This repo `rust-unit-tests` | What to test in Rust | An rstest / mockall dump |
 
 `make uninstall` would wipe a fork. You would be maintaining vendor
 docs. Overlay the gap (`conventional-commits`) or point at the plugin.

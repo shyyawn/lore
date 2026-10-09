@@ -49,6 +49,7 @@ This kit only requires a Develop section to exist.
    | `go.mod` / `*.go` / `encore.app` | `git-repo-setup-go` |
    | `package.json` + TypeScript/JS (`tsconfig.json`, `*.ts`, `*.tsx`, `@sveltejs/kit`, `svelte.config.*`) | `git-repo-setup-typescript` |
    | `pyproject.toml` / `uv.lock` / `*.py` | `git-repo-setup-python` |
+   | `Cargo.toml` / `Cargo.lock` / `*.rs` | `git-repo-setup-rust` |
    | More than one | Apply each overlay. Still one `lefthook.yml` and one Justfile/Makefile |
 
 ## 2026 defaults (new repos)
@@ -69,7 +70,7 @@ Pick these. Do not offer a menu.
 | Secrets (local) | `gitleaks git --pre-commit --staged` | — |
 | Secrets (forge) | GitHub push protection / GitLab secret detection | — |
 | Spell-check | [typos](https://github.com/crate-ci/typos) | — |
-| Format (code) | Language overlay (`git-repo-setup-go` / `-typescript` / `-python`) | — |
+| Format (code) | Language overlay (`git-repo-setup-go` / `-typescript` / `-python` / `-rust`) | — |
 | Lint | Overlay default if that language has none | Honor the linter already gating that language |
 | Format (json/md/toml/yaml) | [dprint](https://dprint.dev/) when those files are first-class | Prettier already owns them |
 | Debug | Shared `.vscode/launch.json` + `extensions.json` ([debug.md](debug.md)). Zed reads `launch.json` | Merge existing names/ids; honor a committed `.zed/debug.json` |

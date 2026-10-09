@@ -10,13 +10,13 @@ pipeline.
 | --- | --- | --- |
 | Authoring | this skill | `voice.md`, `kinds.md`, `family.md` |
 | Workflow / playbook | `create-readme-and-other-markdown-documentation` (also `e2e-tests`, staff playbooks, `requirement-to-architecture-to-design`, `customize-cv`) | create-readme: `files.md`, `readme.md`, `english.md`, `stacks.md`; staff: `types.md`, `collections.md`, `algorithms.md`, `stages.md`; customize-cv: `ats.md`, `tone.md`, `variants.md`, `cover.md`, `career.md` |
-| Language idiom | `go-idioms`, `typescript-idioms`, `python-idioms`, `css-idioms` | `versions.md`, `modernizers.md`, `architecture.md` |
+| Language idiom | `go-idioms`, `typescript-idioms`, `python-idioms`, `rust-idioms`, `css-idioms` | `versions.md`, `modernizers.md`, `architecture.md` |
 | Platform coding | `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | Encore/Temporal catalogs; `svelte`: none (plugin owns runes); django/fastapi/nestjs: none |
 | App-structure | `encore-go-app-structure`, `temporal-go-app-structure`, `sveltekit-app-structure`, `django-app-structure`, `nestjs-app-structure` | usually none — trees live in SKILL.md |
 | Combined stack | `encore-temporal-go-app-structure` | none — seam + division of labor in SKILL.md |
 | Hub kit | `git-repo-setup` | `files.md`, `gitconfig.md`, `debug.md` |
-| Language overlay on hub | `git-repo-setup-go` / `-typescript` / `-python` | overlay `debug.md` (the JSON) |
-| Domain overlay | `go-backend`, `go-ddd`, `go-unit-tests`, `typescript-unit-tests`, `go-100-mistakes-avoid`, `go-mono-repo`, `typescript-mono-repo` | `internals.md`, `lite.md`, `methods.md`, `domains.md`, `catalog.md`, `layouts.md` |
+| Language overlay on hub | `git-repo-setup-go` / `-typescript` / `-python` / `-rust` | overlay `debug.md` (the JSON) |
+| Domain overlay | `go-backend`, `go-ddd`, `go-unit-tests`, `typescript-unit-tests`, `go-100-mistakes-avoid`, `go-mono-repo`, `typescript-mono-repo`, `rust-backend`, `rust-ddd`, `rust-unit-tests`, `rust-100-mistakes-avoid`, `rust-mono-repo` | `internals.md`, `lite.md`, `methods.md`, `domains.md`, `catalog.md`, `layouts.md` |
 | Vendor overlay | `conventional-commits` | `tooling.md` |
 | Workflow overlay | `customize-cv-freelance`, `customize-cv-linkedin` | none — Follow parent; fills the artifact |
 
@@ -25,7 +25,8 @@ write a second one. Language idiom and below are the **current** stack,
 not a requirement that every new skill hang under Go. Svelte hangs
 under `typescript-idioms` + the plugin, not under `go-idioms`. Django
 and FastAPI hang under `python-idioms`. Nest hangs under
-`typescript-idioms`. Career copy hangs under `customize-cv`.
+`typescript-idioms`. Rust hangs under `rust-idioms`, not under
+`go-idioms`. Career copy hangs under `customize-cv`.
 
 ## Three lists
 
@@ -173,7 +174,8 @@ commands and [debug.md](debug.md). Language idioms stay in `go-idioms`.
 - Debug section is a pointer (~6 lines). JSON lives in overlay
   `debug.md`.
 - Do not repeat hub rules (one Lefthook, one Justfile, do not nest
-  repos). Do not add Node/husky/commitlint to a Go or Python-only repo.
+  repos). Do not add Node/husky/commitlint to a Go, Python, or
+  Rust-only repo.
 - Polyglot: also apply the other overlay. Still one `lefthook.yml`, one
   Justfile, one `.vscode/launch.json` at the Git root. Zed reads that
   file. Do not add `.zed/debug.json`.
@@ -183,13 +185,15 @@ commands and [debug.md](debug.md). Language idioms stay in `go-idioms`.
 | File | Holds |
 | --- | --- |
 | Hub `debug.md` | One `launch.json` (Cursor / VS Code / Zed), scan extensions, `dlv` / `cue` install, do not gitignore `.vscode/`, do not add `.zed/debug.json` |
-| Overlay `debug.md` | That language's JSON (Encore attach, `cmd/` launch, vitest, debugpy) |
+| Overlay `debug.md` | That language's JSON (Encore attach, `cmd/` launch, vitest, debugpy, CodeLLDB) |
 | Platform `debug.md` (`encore-go`) | Traps only. Point at the overlay JSON |
 
 ## Domain overlay
 
 Open: `go-backend` / `go-ddd` / `go-mono-repo` / `typescript-mono-repo`
-/ `go-100-mistakes-avoid` / `go-unit-tests` / `typescript-unit-tests`.
+/ `go-100-mistakes-avoid` / `go-unit-tests` / `typescript-unit-tests`
+/ `rust-backend` / `rust-ddd` / `rust-mono-repo` /
+`rust-100-mistakes-avoid` / `rust-unit-tests`.
 
 - Lead: Overlay on `parent`. What the parent still owns. Catalog link.
 - **What this skill owns** (Own / Leave) when the boundary is easy to

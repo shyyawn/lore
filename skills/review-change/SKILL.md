@@ -27,12 +27,12 @@ Markdown body: `create-readme-and-other-markdown-documentation`.
 
 1. Inventory the change. Honor what is already there.
 
-   Diff, pin (`go.mod`, lockfile, `pyproject.toml`, `encore.app`,
-   `svelte.config.*`, `manage.py`, `@nestjs/core`), existing tests,
-   existing schema.
+   Diff, pin (`go.mod`, lockfile, `pyproject.toml`, `Cargo.toml`,
+   `encore.app`, `svelte.config.*`, `manage.py`, `@nestjs/core`),
+   existing tests, existing schema.
 2. Read the **pin**. Do not bump it. Load the language skill for
    that pin (`go-idioms`, `typescript-idioms`, `python-idioms`,
-   `css-idioms`, …).
+   `rust-idioms`, `css-idioms`, …).
    Platform overlays next (`encore-go`, `svelte`, `temporal-go`,
    `django`, `fastapi`, `nestjs`).
    Both Encore and Temporal: `encore-temporal-go-app-structure`.
@@ -43,7 +43,7 @@ Markdown body: `create-readme-and-other-markdown-documentation`.
    | No code yet; design a system | `requirement-to-architecture-to-design` |
    | README / ADR / docs body | `create-readme-and-other-markdown-documentation` |
    | Commit message only | `conventional-commits` |
-   | `*_test.go` / `*.test.ts` as the change | `go-unit-tests` / `typescript-unit-tests` |
+   | `*_test.go` / `*.test.ts` / `#[cfg(test)]` / `tests/*.rs` as the change | `go-unit-tests` / `typescript-unit-tests` / `rust-unit-tests` |
    | Playwright / Maestro journeys | `e2e-tests` |
 4. Tick the review list below. Skip a row that does not apply. Do
    not recopy that skill's tables.
@@ -57,7 +57,7 @@ Markdown body: `create-readme-and-other-markdown-documentation`.
 | Language | pin-matched idiom skill | — |
 | Staff catalogs | tick 1–7; skip n/a | — |
 | Security | `authz-boundaries` + `api-contracts` | OWASP dump |
-| Tests | point at `go-unit-tests` / `typescript-unit-tests` / `e2e-tests` | — |
+| Tests | point at `go-unit-tests` / `typescript-unit-tests` / `rust-unit-tests` / `e2e-tests` | — |
 | Style | the pin skill | a second style guide; personal preference |
 | Comments | fix in place | comments that restate a catalog title |
 | Restyle around the diff | **no** | user asked to restyle the file |
@@ -115,7 +115,7 @@ They do not recopy its tables.
 | --- | --- |
 | Load order; which of 1–7 apply | The catalogs themselves |
 | Stop when every catalog is no | OWASP; Anthropic code-review; Google looking-for dump |
-| | Unit / e2e method (`go-unit-tests`, `e2e-tests`) |
+| | Unit / e2e method (`go-unit-tests`, `rust-unit-tests`, `e2e-tests`) |
 | | Language spelling (`go-idioms`, …) |
 
 ## Hard rules

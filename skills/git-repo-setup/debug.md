@@ -3,7 +3,8 @@
 Shared `.vscode/launch.json` + `extensions.json` at the Git root. Overlay
 fills JSON: [git-repo-setup-go/debug.md](../git-repo-setup-go/debug.md),
 [git-repo-setup-typescript/debug.md](../git-repo-setup-typescript/debug.md),
-[git-repo-setup-python/debug.md](../git-repo-setup-python/debug.md).
+[git-repo-setup-python/debug.md](../git-repo-setup-python/debug.md),
+[git-repo-setup-rust/debug.md](../git-repo-setup-rust/debug.md).
 Templates: [files.md](files.md). App attach does not run tests — overlay
 adds a test config.
 
@@ -15,12 +16,13 @@ do not replace. Omit `extensions.json` only if the scan union is empty.
 Cursor and VS Code read `launch.json` natively. Zed
 [Debugger](https://zed.dev/docs/debugger) loads it when `.zed/debug.json`
 is **absent**. Do not add `.zed/debug.json`. Zed has no workspace
-`extensions.json`. Go / Python / JS adapters are built-in.
+`extensions.json`. Go / Python / JS / lldb adapters are built-in.
 
 | `type` | Zed adapter |
 | --- | --- |
 | `go` | Delve |
 | `debugpy` | Debugpy |
+| `lldb` | CodeLLDB / lldb |
 | `node` / `pwa-node` | JavaScript |
 | `chrome` | JavaScript (if the adapter accepts it) |
 | `node-terminal` | none — Cursor / VS Code |
@@ -57,6 +59,7 @@ launch.json:
 - [ ] expo → Debug Expo app (attach; iOS / Android / device) + Expo Web if they debug web
 - [ ] vitest → vitest <dir>; else jest / jest-expo if that is the suite; else node --test
 - [ ] pytest (or unittest if that is the suite)
+- [ ] Cargo.toml → Launch each bin; Debug tests: <name>
 - [ ] keep existing names; append missing; unique names
 ```
 
@@ -107,6 +110,7 @@ ids from a blog list.
 | --- | --- |
 | `go.mod` / `*.go` / `encore.app` | `golang.go` |
 | `pyproject.toml` / `*.py` | `ms-python.python` |
+| `Cargo.toml` / `*.rs` | `rust-lang.rust-analyzer`, `vadimcn.vscode-lldb` |
 | Ruff (overlay default; not Black-as-formatter) | `charliermarsh.ruff` |
 | `svelte.config.*` | `svelte.svelte-vscode` (skip if the Cursor Svelte plugin is the team install) |
 | `expo` in package.json | `expo.vscode-expo-tools` |

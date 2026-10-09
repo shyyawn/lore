@@ -1,10 +1,10 @@
-# Tooling (Go / Python / TypeScript)
+# Tooling (Go / Python / TypeScript / Rust)
 
 The official skill owns the *message* and commitlint validation in JS
 repos. This file is what to attach in application repos. A skills
 library does not need Lefthook, commitlint, or Release Please.
 
-Do not add a Node toolchain to a Go or Python repo just to lint messages.
+Do not add a Node toolchain to a Go, Python, or Rust repo just to lint messages.
 
 ## What to use
 
@@ -14,11 +14,12 @@ Do not add a Node toolchain to a Go or Python repo just to lint messages.
 | Type enum | Angular / `@commitlint/config-conventional` | Repo already documents a different enum — honor it |
 | Local `commit-msg` hook | [Lefthook](https://lefthook.dev/) | Repo already has husky / pre-commit. Do not stack runners |
 | Message lint (TS/JS) | `commitlint` + `@commitlint/config-conventional` | Official skill already runs the local binary when present |
-| Message lint (Go / Python) | Lefthook regex, or [commitizen](https://github.com/commitizen-tools/commitizen) in Python | Do not pull in `commitlint` unless Node is already first-class |
+| Message lint (Go / Python / Rust) | Lefthook regex, or [commitizen](https://github.com/commitizen-tools/commitizen) in Python | Do not pull in `commitlint` unless Node is already first-class |
 | Release (GitHub, any language) | [Release Please](https://github.com/googleapis/release-please) | — |
 | Release (published TS library) | Release Please or [semantic-release](https://github.com/semantic-release/semantic-release) | Multi-package TS: [Changesets](https://github.com/changesets/changesets) |
 | Release (Python package) | [python-semantic-release](https://python-semantic-release.readthedocs.io/) or commitizen `bump` | Release Please `python` type is fine for GitHub-only |
 | Release (Go module) | Git tag `vX.Y.Z`. Changelog via Release Please `go`. Binaries via [GoReleaser](https://goreleaser.com/) on that tag | Do not invent a `VERSION` file unless a tool already requires it |
+| Release (Rust crate) | Git tag `vX.Y.Z`. Changelog via Release Please `rust`. Crates.io via `cargo publish` on that tag | Do not invent a `VERSION` file unless a tool already requires it |
 | Changelog only | [git-cliff](https://git-cliff.org/) | — |
 
 CI must lint commit messages (or the squash PR title) even if local hooks
@@ -31,7 +32,7 @@ from `.changeset/` files, not from commit types. Right for multi-package
 TypeScript monorepos. Still write Conventional Commits. Do not run
 semantic-release and Changesets on the same packages.
 
-## Lefthook `commit-msg` (Go / Python)
+## Lefthook `commit-msg` (Go / Python / Rust)
 
 Lefthook is a git-hook runner (Go binary). It refuses a bad message. It
 does not write messages, install skills, or bump versions. Skip it in
@@ -75,6 +76,7 @@ do not bump. `!` / `BREAKING CHANGE` → major.
 | Go | `go` | git tag `vX.Y.Z` (`/v2` in the module path is a separate, manual change) |
 | Python | `python` | `pyproject.toml` / package version |
 | TypeScript | `node` | `package.json` |
+| Rust | `rust` | `Cargo.toml` version + git tag `vX.Y.Z` |
 
 ## Language notes
 
@@ -88,6 +90,10 @@ python-semantic-release in one repo.
 
 **TypeScript.** `semantic-release` is the npm-native pipeline. Release
 Please if GitHub Releases are the product. Changesets if many packages.
+
+**Rust.** The crate version *is* `Cargo.toml` `version` plus the git
+tag. `cargo publish` does not parse commits. A `feat!` that does not
+also bump the crate major is a changelog major only.
 
 ## Honor the repo
 

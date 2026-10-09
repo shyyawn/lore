@@ -2,9 +2,9 @@
 name: conventional-commits
 description: >-
   Overlay on conventional-changelog's conventional-commit-message skill:
-  Go/Python/TypeScript scopes, Go module majors vs changelog majors, and
+  Go/Python/TypeScript/Rust scopes, Go module majors vs changelog majors, and
   commit-msg tooling that is not Node. Use when committing, amending, or
-  writing a squash PR title in a Go, Python, or TypeScript repo.
+  writing a squash PR title in a Go, Python, TypeScript, or Rust repo.
 ---
 
 # Conventional Commits (stack overlay)
@@ -12,7 +12,7 @@ description: >-
 The format lives in
 [`conventional-commit-message`](https://github.com/conventional-changelog/conventional-changelog/blob/master/skills/conventional-commit-message/SKILL.md)
 (conventional-changelog org). Install it; do not fork it into this repo.
-This skill only adds Go / Python / TypeScript rules that skill does not.
+This skill only adds Go / Python / TypeScript / Rust rules that skill does not.
 Install: lore README **Start here** (`make install-vendor-skills`).
 
 Do not also install `committing-with-commitlint` globally. Use it only in
@@ -26,7 +26,7 @@ Follow `conventional-commit-message` for type, `!`, footers, changelog
 wording, backticks, and commitlint validation.
 
 Then apply this file: HEREDOC commit, language scopes, Go `/v2`, no Node
-toolchain on a Go or Python repo.
+toolchain on a Go, Python, or Rust repo.
 
 ## Commit mechanics
 
@@ -66,6 +66,7 @@ conventional commit that lands on the default branch.
 | Go | package or command, not the module path | `feat(http):`, `fix(cmd/lore):` |
 | Python | import package or extra | `feat(cli):`, `fix(lore.api):` |
 | TypeScript | workspace package or area | `feat(ui):`, `fix(eslint-plugin):` |
+| Rust | crate or binary target | `feat(auth):`, `fix(api):` |
 
 Omit the scope when the change is repo-wide. Multiple scopes only when
 the repo's commitlint config allows them.
@@ -80,6 +81,7 @@ may need extra work:
 | TypeScript | SemVer major of the published package | Public `exports` / types, not private files |
 | Python | Major of the distribution (PEP 440) | Public import surface, not tests |
 | Go | A contract break for importers | A Go *module* major also requires `/v2` (or next) in the module path and import paths. A `feat!` that does not change the module path is a changelog major only — do not pretend the module is now `v2`. |
+| Rust | SemVer of the published crate | Public API / features, not `pub(crate)` |
 
 Apps that are not published still use `!` when you break callers (CLI
 flags, env vars, HTTP, persisted files).
@@ -87,7 +89,7 @@ flags, env vars, HTTP, persisted files).
 ## Do not
 
 - Copy the official skill into `skills/` or rewrite its type table here.
-- Add Node / commitlint to a Go or Python repo just to lint messages.
+- Add Node / commitlint to a Go, Python, or Rust repo just to lint messages.
 - Pass `--trailer` or add agent authorship (`Authored by Cursor`,
   Claude, Copilot, `Co-authored-by`, generator banners) unless the
   user asks.

@@ -115,6 +115,7 @@ typos = "VERSION"
 # go = "1.27"
 # node = "24"
 # python = "3.14"
+# rust from rust-toolchain.toml — do not dual-pin here
 ```
 
 mise pins tools. Recipes live in the Justfile/Makefile, not `[tasks.*]` here.
@@ -145,13 +146,13 @@ default:
 bootstrap:
     mise install
     lefthook install --force
-    # language deps: go mod download / npm ci / uv sync
+    # language deps: go mod download / npm ci / uv sync / cargo fetch
     # if .env.example exists: cp -n .env.example .env  (no clobber)
 
 check:
     typos
     gitleaks dir --no-banner .
-    # language overlay: git-repo-setup-go / -typescript / -python
+    # language overlay: git-repo-setup-go / -typescript / -python / -rust
 
 test:
     # language overlay
@@ -165,8 +166,8 @@ audit. On a brand-new repo, history is short; `gitleaks git --no-banner`
 as an extra audit is fine.
 
 Fill `test` and the language lines in `check` from `git-repo-setup-go`,
-`git-repo-setup-typescript`, or `git-repo-setup-python`. Keep the recipe
-**names**.
+`git-repo-setup-typescript`, `git-repo-setup-python`, or
+`git-repo-setup-rust`. Keep the recipe **names**.
 
 ## `Makefile` (only if Make is the runner)
 
@@ -191,7 +192,7 @@ check:
 
 ## test: run the test suite (language overlay)
 test:
-	# git-repo-setup-go / -typescript / -python
+	# git-repo-setup-go / -typescript / -python / -rust
 
 ## ci: the gate CI and pre-push run
 ci: check test
@@ -210,7 +211,7 @@ pre-commit:
       # older gitleaks (pre-8.19 hidden alias): gitleaks protect --staged --redact --no-banner
     typos:
       run: typos {staged_files}
-    # formatters: git-repo-setup-go / -typescript / -python — do not copy all three
+    # formatters: git-repo-setup-go / -typescript / -python / -rust — do not copy all four
 
 commit-msg:
   commands:
@@ -229,7 +230,7 @@ pre-push:
 - `{staged_files}` — Lefthook expands to staged paths. The command is skipped
   when the glob matches nothing.
 - Format commands live in the language overlay skills. Do not paste Go, TS,
-  and Python formatters into one greenfield `lefthook.yml`.
+  Python, and Rust formatters into one greenfield `lefthook.yml`.
 - `stage_fixed: true` — restage formatter output. Required, or the commit
   stores the unformatted file.
 - `commit-msg` regex stays aligned with the `conventional-commits` skill.
@@ -251,13 +252,14 @@ only when `actionlint` is pinned in mise.
 ## Language linter config
 
 Overlay writes these. Contents: `git-repo-setup-go` / `-typescript` /
-`-python`. Polyglot: each matching row.
+`-python` / `-rust`. Polyglot: each matching row.
 
 | Language | File | When |
 | --- | --- | --- |
 | Go | `.golangci.yml` | Unless a linter already gates Go |
 | TypeScript | `biome.json` / `biome.jsonc` | Unless Prettier and/or ESLint already gate it |
 | Python | Ruff in `pyproject.toml` | Unless Black/flake8/pylint already gate it |
+| Rust | `rust-toolchain.toml` | Unless rustfmt/clippy already gate via an existing toolchain file |
 
 ## README bootstrap section
 

@@ -33,7 +33,8 @@ Journeys: `e2e-tests`. Commitlint wiring is in `conventional-commits` /
    `workspaces` / `turbo.json` / `nx.json`, stop and follow
    `typescript-mono-repo` before writing Just/Lefthook recipes.
 
-Polyglot (TypeScript + `go.mod`): also apply `git-repo-setup-go`. One
+Polyglot (TypeScript + `go.mod`): also apply `git-repo-setup-go`.
+TypeScript + `Cargo.toml`: also apply `git-repo-setup-rust`. One
 `lefthook.yml`, one Justfile.
 
 Svelte (`@sveltejs/kit`, `svelte.config.*`, or `sveltekit()` in

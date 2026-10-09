@@ -27,7 +27,8 @@ stays in `go-unit-tests`. Encore layout stays in `encore-go` /
    for workspace vs `GOWORK=off` before writing Just/Lefthook recipes.
 
 Polyglot (Go + a `package.json` app): also apply `git-repo-setup-typescript`.
-One `lefthook.yml`, one Justfile, both formatters.
+Go + `Cargo.toml`: also apply `git-repo-setup-rust`. One `lefthook.yml`,
+one Justfile, both formatters.
 
 ## 2026 Go defaults
 

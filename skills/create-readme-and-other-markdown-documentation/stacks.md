@@ -88,7 +88,9 @@ into `docs/`. Coding: `svelte` + the Svelte plugin. Layout:
 README: why this crate, `cargo add`, one example. rustdoc: how, with
 intra-doc links. Default is **two** texts. Do not
 `#![doc = include_str!("../README.md")]` unless the crate is tiny and
-the README has no GitHub-only images.
+the README has no GitHub-only images. Coding: `rust-idioms`. Layout:
+`rust-idioms` `architecture.md`. Workspace: `rust-mono-repo`. Every
+exported name has a rustdoc line. Package / crate docs set the story.
 
 ## Docs site already there
 
