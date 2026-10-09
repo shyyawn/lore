@@ -34,7 +34,7 @@ Markdown body: `create-readme-and-other-markdown-documentation`.
    that pin (`go-idioms`, `typescript-idioms`, `python-idioms`,
    `rust-idioms`, `css-idioms`, …).
    Platform overlays next (`encore-go`, `svelte`, `temporal-go`,
-   `django`, `fastapi`, `nestjs`).
+   `django`, `fastapi`, `nestjs`, `rust-tokio`, `rust-axum`).
    Both Encore and Temporal: `encore-temporal-go-app-structure`.
 3. If a more specific owner already has the whole job, **stop**.
 

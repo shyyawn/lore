@@ -21,9 +21,10 @@ Write Rust as if `cargo clippy --fix` already ran against the crate's
 Full catalogs: [versions.md](versions.md) (1.56→now),
 [modernizers.md](modernizers.md) (`cargo fix` / clippy),
 [architecture.md](architecture.md) (2024–2026 structure). Kit:
-`git-repo-setup-rust`. Tests: `rust-unit-tests`. Service internals:
-`rust-backend`. Aggregates: `rust-ddd`. More than one package:
-`rust-mono-repo`. Collections: `choose-collections`. Keys: `identity`.
+`git-repo-setup-rust`. Tests: `rust-unit-tests`. Runtime: `rust-tokio`.
+HTTP: `rust-axum`. Service internals: `rust-backend`. Aggregates:
+`rust-ddd`. More than one package: `rust-mono-repo`. Collections:
+`choose-collections`. Keys: `identity`.
 
 ## First step
 
@@ -116,13 +117,13 @@ Same instinct as Go ([architecture.md](architecture.md)).
 | Lazy init | `OnceLock` (1.70+) / `LazyLock` (1.80+) | new `once_cell` / `lazy_static` on those pins |
 | Errors (lib) | `thiserror` | `anyhow` inside a library; `failure` |
 | Errors (bin) | `anyhow` (or the repo's `eyre` / `color-eyre`) | a second error crate |
-| HTTP server | `axum` + `tokio`; honor `actix-web` | Rocket / warp as fashion; a second server |
+| HTTP server | `rust-axum` (`axum` + tokio); honor `actix-web` | Rocket / warp as fashion; a second server |
 | HTTP client | `reqwest` (async) / `ureq` if already sync | a second client |
 | DB | sqlx; honor Diesel / SeaORM | sqlx next to Diesel |
 | Log | `tracing` | `println` in libraries; new `log` + `env_logger` next to tracing |
 | CLI | `clap` derive; honor `argh` / `pico-args` | a new CLI crate beside an existing one |
 | Serialize | `serde` | hand-rolled JSON next to serde |
-| Async runtime | `tokio`; honor `async-std` / `smol` | a second runtime |
+| Async runtime | `rust-tokio`; honor `async-std` / `smol` | a second runtime |
 
 Layout is earned: start as `src/main.rs` or `src/lib.rs` next to
 `Cargo.toml`. Grow `src/<noun>.rs` when a second boundary appears.
@@ -136,8 +137,8 @@ No `utils/`, `helpers/`, `common/`, `domain/` / `usecase/` /
   export a 20-method trait "for mockall".
 - Construct clients in `main` and pass them down. No
   `LazyLock<Client>` you own as hidden control flow.
-- `Send` + `Sync` on spawned work. Honor `CancellationToken` /
-  `JoinHandle` — every task has a stop the caller can see.
+- `Send` + `Sync` on spawned work. Do not hide `!Send` with
+  `spawn_local` (`rust-tokio`).
 
 ## Errors, async, I/O
 
@@ -147,10 +148,12 @@ No `utils/`, `helpers/`, `common/`, `domain/` / `usecase/` /
   Match the crate.
 - Never `unwrap` a `Result` in a library. Never compare
   `err.to_string()`.
-- `tokio::select!` / `JoinSet` / structured tasks. No
-  `tokio::spawn` in a library with no handle.
+- Tasks have a lifetime the caller can see: `JoinHandle`, `JoinSet`,
+  or shutdown. No fire-and-forget `tokio::spawn` in a library.
+- Structured `select!`, mutex-across-await: `rust-tokio`.
 - Timeouts on I/O. `tokio::time::timeout` or client builder
   timeouts. No unbounded `reqwest::get`.
+- Router / extractors / `serve`: `rust-axum`.
 
 ## Tests
 
@@ -179,4 +182,5 @@ How to write them: `rust-unit-tests`. Kit runner:
 - Add generics, trait objects, or `async` only to look modern.
 - Bump `rust-version` or `edition` to unlock a line.
 - Replace axum / actix / Diesel / clap as a drive-by restyle.
-- Recopy `git-repo-setup-rust` or `rust-backend` catalogs here.
+- Recopy `git-repo-setup-rust`, `rust-tokio`, `rust-axum`, or
+  `rust-backend` catalogs here.

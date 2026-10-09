@@ -11,7 +11,7 @@ pipeline.
 | Authoring | this skill | `voice.md`, `kinds.md`, `family.md` |
 | Workflow / playbook | `create-readme-and-other-markdown-documentation` (also `e2e-tests`, staff playbooks, `requirement-to-architecture-to-design`, `customize-cv`) | create-readme: `files.md`, `readme.md`, `english.md`, `stacks.md`; staff: `types.md`, `collections.md`, `algorithms.md`, `stages.md`; customize-cv: `ats.md`, `tone.md`, `variants.md`, `cover.md`, `career.md` |
 | Language idiom | `go-idioms`, `typescript-idioms`, `python-idioms`, `rust-idioms`, `css-idioms` | `versions.md`, `modernizers.md`, `architecture.md` |
-| Platform coding | `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | Encore/Temporal catalogs; `svelte`: none (plugin owns runes); django/fastapi/nestjs: none |
+| Platform coding | `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs`, `rust-tokio`, `rust-axum` | Encore/Temporal catalogs; `svelte`: none (plugin owns runes); django/fastapi/nestjs/rust-tokio/rust-axum: none |
 | App-structure | `encore-go-app-structure`, `temporal-go-app-structure`, `sveltekit-app-structure`, `django-app-structure`, `nestjs-app-structure` | usually none — trees live in SKILL.md |
 | Combined stack | `encore-temporal-go-app-structure` | none — seam + division of labor in SKILL.md |
 | Hub kit | `git-repo-setup` | `files.md`, `gitconfig.md`, `debug.md` |
@@ -26,7 +26,8 @@ not a requirement that every new skill hang under Go. Svelte hangs
 under `typescript-idioms` + the plugin, not under `go-idioms`. Django
 and FastAPI hang under `python-idioms`. Nest hangs under
 `typescript-idioms`. Rust hangs under `rust-idioms`, not under
-`go-idioms`. Career copy hangs under `customize-cv`.
+`go-idioms`. Tokio / axum hang under `rust-idioms` (`rust-tokio`,
+`rust-axum`). Career copy hangs under `customize-cv`.
 
 ## Three lists
 
@@ -91,15 +92,17 @@ the pin. `architecture.md` is 2024–2026 structure, not hexagonal fashion.
 
 ## Platform coding
 
-Open: `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, or
-`nestjs`.
+Open: `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`,
+`nestjs`, `rust-tokio`, or `rust-axum`.
 
 - Follow the language skill, then **overrides** on named axes (Encore:
   layout, HTTP, log, tests; Temporal workflows: no `slog` / `go` /
   `time.Now`; Svelte: pin, experimental default-**no**, `$app/state`;
   Django: forms vs `save`, bulk vs signals; FastAPI: `Depends` vs
   transaction, lifespan; Nest: pipes vs DB atomicity — Nest
-  **decorators** override `typescript-idioms` `experimentalDecorators`).
+  **decorators** override `typescript-idioms` `experimentalDecorators`;
+  Tokio: spawn vs `JoinSet`, mutex-across-await; Axum: extractors vs
+  `Extension`, `serve` vs 0.6 `Server`).
   Bidirectional: language `architecture.md` points at the platform
   skill for that layout.
 - **Hard rules** (compiler / runtime), not a defaults table.

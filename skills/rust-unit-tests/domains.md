@@ -14,8 +14,9 @@ exported function already exercises.
 
 ## HTTP handlers (axum)
 
-Call the extractor-aware handler through the `Router` (so `Path` /
-`State` run). A bare `async fn` call skips extractors.
+Pin and Router: `rust-axum`. Call the extractor-aware handler through
+the `Router` (so `Path` / `State` run). A bare `async fn` call skips
+extractors.
 
 Assert status, the headers you own, and the decoded body. Do not
 re-test service rules already covered in the domain module — the

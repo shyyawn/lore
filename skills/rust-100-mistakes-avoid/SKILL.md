@@ -64,5 +64,5 @@ Fix in place. Do not add comments that only restate the catalog title.
 
 - Expand catalog rows into essays, examples, or extra commentary.
 - Duplicate `rust-idioms` catalogs (`versions.md`, `modernizers.md`,
-  edition 2024, axum).
+  edition 2024). Do not recopy `rust-tokio` / `rust-axum`.
 - Restyle unrelated files in the name of a catalog pass.

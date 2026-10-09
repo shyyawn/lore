@@ -24,8 +24,8 @@ library for lazy init, format, or iterators.
 
 axum / actix / clap / Diesel stay if the project already has them. Do
 not replace them as a drive-by restyle. Do not introduce axum for a
-40-line CLI. Service internals: `rust-backend`. Layout of many crates:
-`rust-mono-repo`.
+40-line CLI. Runtime: `rust-tokio`. HTTP: `rust-axum`. Service
+internals: `rust-backend`. Layout of many crates: `rust-mono-repo`.
 
 ## Layout
 
@@ -93,25 +93,29 @@ CLI.
 
 ## Concurrency
 
-- Every task's lifetime is visible: `JoinHandle`, `JoinSet`,
-  `CancellationToken`, or axum graceful shutdown.
-- Honor cancel: `tokio::select!` on a token, or pass
-  `CancellationToken` into work.
-- Shared state: `Mutex` / `RwLock` (tokio vs std — match the runtime)
-  or channel ownership, not both on the same data.
-- `OnceLock` / `LazyLock` for one-time init. `AtomicU64` for simple
-  counters.
-- `Send` on spawned futures. Do not `spawn` a `!Send` future and
-  `spawn_local` as a silent workaround in a worker.
+- Every task's lifetime is visible: a `JoinHandle`, a `JoinSet`, or a
+  server graceful shutdown. Named Tokio forms: `rust-tokio`.
+- Honor cancel in loops. `select!` cancel-safety: `rust-tokio`.
+- Shared state: mutex or channel ownership, not both on the same data.
+- `OnceLock` / `LazyLock` for one-time init. `AtomicU64` /
+  `AtomicPtr<T>` for simple counters and snapshots.
+- `Send` on work you spawn. Do not hide `!Send` with `spawn_local`.
+  `spawn_local` on a `LocalSet` you already run: `rust-tokio`.
 
 ## HTTP services (when you add one)
 
-axum + tokio. Full recipes: `rust-backend` `internals.md`.
+```rust
+// TcpListener::bind; axum::serve the router (rust-axum).
+// with_graceful_shutdown on SIGINT and SIGTERM
+// (rust-tokio shutdown_signal).
+```
 
-`GET /livez` (no I/O) and `GET /readyz` (pool ping). Middleware is
-`from_fn` / `Layer`. Request-scoped values go in extensions only for
-things that are not in the signature (trace IDs). IDs and user
-objects stay extractors or arguments.
+`GET /livez` (no I/O) and `GET /readyz` (dependency ping). Full
+recipes: `rust-backend` `internals.md`. Pin, `Router`, extractors:
+`rust-axum`. Runtime: `rust-tokio`.
+
+Identity stays an argument. Do not fish it out of an extension the
+domain has to know about.
 
 ## Logging
 

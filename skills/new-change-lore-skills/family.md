@@ -94,6 +94,8 @@ Point both ways.
 | `typescript-idioms` | language | — | TypeScript 5–7 + 2024–2026 flatten layout |
 | `python-idioms` | language | — | Python 3.10–3.15 + 2024–2026 flatten layout |
 | `rust-idioms` | language | — | Rust 1.56–1.99 + 2024–2026 flatten layout |
+| `rust-tokio` | platform | `rust-idioms` | Pin, spawn / JoinSet, select, mutex-across-await. Not a mio dump |
+| `rust-axum` | platform | `rust-idioms` + `rust-tokio` | Pin, Router, extractors, serve. Not a tower-http dump |
 | `rust-100-mistakes-avoid` | domain overlay | `rust-idioms` | Still-in-force mistakes. Not language-fixed rows. |
 | `rust-unit-tests` | domain overlay | `rust-idioms` | Tables, tokio::test, what to skip. |
 | `rust-backend` | domain overlay | `rust-idioms` | Inside a service. sqlx default; honor Diesel. |
@@ -139,6 +141,9 @@ Stop-and-follow (already in the tree → that skill, not a new one):
 | Several `go.mod` / `go.work` | `go-mono-repo` |
 | Several `package.json` / `pnpm-workspace.yaml` / `turbo.json` / `nx.json` | `typescript-mono-repo` |
 | `Cargo.toml` / `*.rs` (coding) | `rust-idioms`. Kit: `git-repo-setup-rust` |
+| `tokio` in deps | `rust-tokio` |
+| `axum` in deps | `rust-axum` + `rust-tokio` (not `rust-idioms` Router) |
+| `actix-web` / `warp` / Rocket | honor; thin handler `rust-backend`. Do not add axum |
 | Several `Cargo.toml` / `[workspace]` | `rust-mono-repo` |
 | `next` + `expo` in one repo | `typescript-mono-repo`; coding stays Next `AGENTS.md` + `expo/skills` |
 | Commit message / squash PR title | `conventional-commits` (official skill first) |
@@ -174,7 +179,7 @@ Directory = YAML `name`. Lowercase hyphens. Max 64 chars.
 
 | Pattern | Example | Not |
 | --- | --- | --- |
-| Durable noun | `go-idioms`, `python-idioms`, `rust-idioms`, `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | `go-2026`, `rust-2026`, `svelte-typescript` |
+| Durable noun | `go-idioms`, `python-idioms`, `rust-idioms`, `rust-tokio`, `rust-axum`, `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs` | `go-2026`, `rust-2026`, `svelte-typescript` |
 | Pipeline | `requirement-to-architecture-to-design` | `rta`, `design-2026`, `helper` |
 | Hub | `git-repo-setup` | `git-kit`, `repo-helpers` |
 | Hub + facet | `git-repo-setup-go`, `git-repo-setup-rust`, `customize-cv-freelance` | `go-git-hooks` (hides the hub) |
@@ -269,6 +274,7 @@ pass on those names.
 | This repo `fastapi` | FastAPI pin, lifespan, `Depends` vs transaction | A Starlette pin next to FastAPI; a FastAPI dump |
 | This repo `nestjs` / `nestjs-app-structure` | Nest pin, pipes vs DB, module tree | A skills.sh Nest pack; Nest on a 40-line worker |
 | This repo `rust-idioms` / `rust-backend` / `rust-mono-repo` | Rust pin, sqlx/Diesel, workspace | A Clippy encyclopedia; hexagonal `domain/` as default |
+| This repo `rust-tokio` / `rust-axum` | Tokio / axum pin, spawn, Router | A tower-http dump; `axum-app-structure` tree |
 | This repo `rust-unit-tests` | What to test in Rust | An rstest / mockall dump |
 
 `make uninstall` would wipe a fork. You would be maintaining vendor

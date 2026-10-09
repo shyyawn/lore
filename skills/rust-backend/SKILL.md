@@ -1,29 +1,31 @@
 ---
 name: rust-backend
 description: >-
-  Writes, restyles, and reviews Rust service internals (thin axum
-  handlers, consumer-side persistence, sqlx default, honor Diesel,
-  config and clients constructed at the edge, visible shutdown). Use
-  when generating or reviewing Rust backends, HTTP or API handlers,
-  sqlx, Diesel, graceful shutdown, or growing a flat crate. Overlay on
-  rust-idioms. Rich domain: rust-ddd.
+  Writes, restyles, and reviews Rust service internals (thin handlers,
+  consumer-side persistence, sqlx default, honor Diesel, config and
+  clients constructed at the edge, visible shutdown). Use when
+  generating or reviewing Rust backends, repositories, sqlx, Diesel,
+  probes, or growing a flat crate. Overlay on rust-idioms. HTTP:
+  rust-axum. Runtime: rust-tokio. Rich domain: rust-ddd.
 ---
 
 # Rust backend 2026
 
 Inside a service. Language, stdlib-first, flatten layout: `rust-idioms`.
 Don't-do-this: `rust-100-mistakes-avoid`. Tests: `rust-unit-tests`.
-Process layout: `rust-idioms` `architecture.md`. Aggregates: `rust-ddd`.
-Recipes: [internals.md](internals.md).
+Runtime: `rust-tokio`. HTTP: `rust-axum`. Process layout:
+`rust-idioms` `architecture.md`. Aggregates: `rust-ddd`. Recipes:
+[internals.md](internals.md).
 
-Sources: axum examples, sqlx, tokio graceful shutdown. Not hexagonal
-trees, not actix-web versus axum wars.
+Sources: sqlx, axum examples for the thin-handler idea. Not hexagonal
+trees. Not a Router dump (`rust-axum`).
 
 ## First step
 
 1. Read `Cargo.toml`. Target `rust-version` / `edition`. Do not bump.
-2. Honor the HTTP crate already there (`axum`, `actix-web`, `warp`,
-   Rocket). New service with none: **axum** + **tokio**.
+2. `axum` in the crate: HTTP is `rust-axum`. `tokio`: runtime is
+   `rust-tokio`. Honor `actix-web` / `warp` / Rocket — do not restyle.
+   New service with none: **axum** + **tokio** (`rust-axum`).
 3. Match the module that is already there. Do not invent `domain/` /
    `usecase/` / `adapter/` / `controller/` / `repository/` trees.
 
@@ -39,10 +41,10 @@ cargo test -p <package>
 
 | Own | Leave |
 | --- | --- |
-| Thin handler: extract, one call, map errors | Router flavour, tracing install — `rust-idioms` |
+| Thin handler: extract, one call, map errors | `Router`, extractors, `serve` — `rust-axum` |
 | Persistence trait at the **consumer**, 2–3 methods | SQL dialect, migrations flavor |
 | Clients and config constructed at the edge, passed down | `LazyLock` for a true process singleton |
-| Shutdown the caller can see | Runtime choice (`tokio` vs honor `async-std`) |
+| Probe policy; drain then close the pool | Signal + `JoinSet` — `rust-tokio`; `with_graceful_shutdown` — `rust-axum` |
 | Growing a flat crate when a cycle or a second binary appears | Workspace split — `rust-mono-repo` |
 
 ## Inside a service
@@ -117,10 +119,9 @@ own.
 
 ## Shutdown
 
-Every task has a stop the caller can see: `CancellationToken`,
-`JoinSet`, or axum `with_graceful_shutdown`. Listen for `SIGINT`
-**and** `SIGTERM`. Drain HTTP, then close the pool. Shutdown timeout
-uses a fresh token, not the already-cancelled signal. Recipe:
+Signal and `JoinSet`: `rust-tokio`. `axum::serve` graceful:
+`rust-axum`. This skill owns **drain then close the pool**. Shutdown
+timeout uses a fresh token, not the already-cancelled signal. Recipe:
 [internals.md](internals.md).
 
 Probes: `GET /livez` (no I/O — process up) and `GET /readyz` (`acquire`
@@ -175,6 +176,6 @@ Rust backend:
 
 ## Do not
 
-- Duplicate `rust-idioms` catalogs here.
+- Duplicate `rust-idioms`, `rust-tokio`, or `rust-axum` catalogs here.
 - Restyle unrelated files in the name of a backend pass.
 - Load `rust-ddd` for a CRUD handler.

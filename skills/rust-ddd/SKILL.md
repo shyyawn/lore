@@ -12,8 +12,8 @@ description: >-
 # Rust DDD Lite 2026
 
 Rich domain only. Default is **no**. Internals and flatten layout:
-`rust-backend`. Language: `rust-idioms`. Tests: `rust-unit-tests`.
-Patterns: [lite.md](lite.md).
+`rust-backend`. Language: `rust-idioms`. HTTP: `rust-axum`. Tests:
+`rust-unit-tests`. Patterns: [lite.md](lite.md).
 
 Sources: Three Dots Labs Wild Workouts and the **DDD Lite** articles
 (aggregates, value objects, domain events, repositories). Not their

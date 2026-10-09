@@ -13,7 +13,8 @@ description: >-
 Write tests cargo already covers. Language and layout: `rust-idioms`.
 Don't-do-this review: `rust-100-mistakes-avoid` (#77–85). Patterns:
 [methods.md](methods.md). Per-domain: [domains.md](domains.md). Kit
-runner: `git-repo-setup-rust`.
+runner: `git-repo-setup-rust`. Runtime: `rust-tokio`. HTTP:
+`rust-axum`.
 
 ## First step
 
