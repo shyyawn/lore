@@ -35,7 +35,8 @@ Starlette without FastAPI: still this file for lifespan /
 
 | Pin | Always use | Not yet |
 | --- | --- | --- |
-| FastAPI 0.100+ (Pydantic v2) | `lifespan=`, Pydantic v2 models | `@app.on_event` |
+| FastAPI 0.128+ | `lifespan=`, Pydantic v2 only | `pydantic.v1`; `@app.on_event` |
+| FastAPI 0.100–0.127 (Pydantic v2) | `lifespan=`, Pydantic v2 models | `@app.on_event` |
 | Older FastAPI still on Pydantic v1 | honor that pin | bumping FastAPI to unlock v2 |
 
 Write the modern form for **that** pin. Do not emit `@app.on_event`

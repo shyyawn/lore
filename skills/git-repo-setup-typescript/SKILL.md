@@ -36,9 +36,10 @@ Journeys: `e2e-tests`. Commitlint wiring is in `conventional-commits` /
 Polyglot (TypeScript + `go.mod`): also apply `git-repo-setup-go`. One
 `lefthook.yml`, one Justfile.
 
-Svelte (`svelte.config.js` / `svelte.config.ts`): same overlay. Include
-`*.svelte` in the formatter glob. Do not invent a second hook runner for
-the Svelte app. Coding: `svelte`. Layout: `sveltekit-app-structure`.
+Svelte (`@sveltejs/kit`, `svelte.config.*`, or `sveltekit()` in
+`vite.config`): same overlay. Include `*.svelte` in the formatter glob.
+Do not invent a second hook runner for the Svelte app. Coding: `svelte`.
+Layout: `sveltekit-app-structure`.
 
 Next (`next` in `package.json`) or Expo (`expo`): same overlay. Coding:
 project `AGENTS.md` / `expo/skills`. Journeys: `e2e-tests`.

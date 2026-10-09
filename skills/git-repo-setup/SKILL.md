@@ -47,7 +47,7 @@ This kit only requires a Develop section to exist.
    | Detect | Overlay |
    | --- | --- |
    | `go.mod` / `*.go` / `encore.app` | `git-repo-setup-go` |
-   | `package.json` + TypeScript/JS (`tsconfig.json`, `*.ts`, `*.tsx`, `svelte.config.*`) | `git-repo-setup-typescript` |
+   | `package.json` + TypeScript/JS (`tsconfig.json`, `*.ts`, `*.tsx`, `@sveltejs/kit`, `svelte.config.*`) | `git-repo-setup-typescript` |
    | `pyproject.toml` / `uv.lock` / `*.py` | `git-repo-setup-python` |
    | More than one | Apply each overlay. Still one `lefthook.yml` and one Justfile/Makefile |
 

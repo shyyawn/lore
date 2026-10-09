@@ -15,7 +15,7 @@ repo/
   src/                   # or Next app/, Expo app/, Kit src/routes
 ```
 
-Shared code that only this app uses stays in the app tree (`$lib`,
+Shared code that only this app uses stays in the app tree (`src/lib`,
 `src/<noun>/`, a colocated module). Split to a workspace package only
 when a second app or a publish boundary appears. Do **not** add
 `packages/` as ceremony.
@@ -106,8 +106,8 @@ repo/
     api/
 ```
 
-Do not flatten `src/routes` into `src/<noun>/`. A second
-`svelte.config` is a second app.
+Do not flatten `src/routes` into `src/<noun>/`. A second Kit config
+(`svelte.config` or a second `sveltekit()` app) is a second app.
 
 ## Encore + JS workspace
 

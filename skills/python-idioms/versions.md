@@ -66,8 +66,30 @@ Free-threaded 3.13 is experimental. Do not enable it as a drive-by.
 Do not bump to 3.14 to unlock `uuid.uuid7`. Do not default the process
 to free-threaded (supported, still optional).
 
-## 3.15 — not yet
+## 3.15 — lazy imports, frozendict, sentinel, unpacking
 
-Lazy imports (PEP 810), `frozendict`, `sentinel`, UTF-8 as `open`
-default, unpacking in comprehensions. Final is after this pin. Write
-them only when `requires-python` already includes 3.15.
+| Before | After |
+| --- | --- |
+| import at top that is only used on one path | `lazy import json` / `lazy from pathlib import Path` (module scope) |
+| import inside the function to dodge startup | `lazy import` at the top. Not `lazy` inside the function |
+| `types.MappingProxyType(d)` / a frozen-dict package when you need hashable | `frozendict(d)` / `frozendict(x=1, y=2)` |
+| `MISSING = object()` when `None` is valid data | `MISSING = sentinel("MISSING")`; compare with `is` |
+| `[x for xs in groups for x in xs]` as a flatten | `[*xs for xs in groups]` (also `{*s for s in sets}`, `{**d for d in dicts}`) |
+| `open(path)` with no encoding, hoping for UTF-8 | still pass `encoding="utf-8"` when the pin includes 3.14 and below |
+
+`lazy` is a soft keyword at **module** scope only. Not in a function,
+class, or `try`. Not `import *`. Not `from __future__`. Failure raises
+at first use, not at the import line.
+
+`frozendict` is not a `dict` subclass. `isinstance(x, dict)` is false.
+Use `collections.abc.Mapping` when both must pass.
+
+`sentinel(name)` returns a **new** object each call. Assign once at
+module scope. `None` stays the default when `None` is not valid data.
+
+UTF-8 is the `open` default (PEP 686). Pass `encoding=` anyway when
+the same file must run below 3.15.
+
+Do not bump to 3.15 to unlock `lazy import`. Do not set
+`-X lazy_imports=all` or `PYTHON_LAZY_IMPORTS=all` as a drive-by.
+Free-threaded remains optional. Experimental JIT remains experimental.

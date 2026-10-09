@@ -39,6 +39,10 @@ comment `# type: ignore` without a one-line reason.
 | `open(p) as f: data = f.read()` for text | `Path(p).read_text()` when the whole file is the unit |
 | `%` / `.format` for new interpolations | `f""` |
 | `f"…"` built for a template processor on 3.14+ | `t"…"` |
+| import inside a function to dodge startup (3.15+) | `lazy import` / `lazy from x import y` at module scope |
+| `types.MappingProxyType(d)` as a hashable freeze (3.15+) | `frozendict(d)` |
+| `MISSING = object()` when `None` is valid data (3.15+) | `MISSING = sentinel("MISSING")` |
+| `[x for xs in groups for x in xs]` flatten (3.15+) | `[*xs for xs in groups]` |
 | `asyncio.gather(*tasks)` that must cancel together (3.11+) | `async with asyncio.TaskGroup()` |
 | `datetime.utcnow()` | `datetime.now(datetime.UTC)` |
 | `pytz.timezone("…")` | `ZoneInfo("…")` |

@@ -25,7 +25,7 @@ Read `go.mod`. Target that version. Do not bump `go` to unlock an idiom.
 
 | `go` | Always use | Not yet |
 | --- | --- | --- |
-| 1.27+ | everything below plus generic methods, nested struct-literal keys, `"uuid"`, `encoding/json/v2`, `strings.CutLast`, 1.27 `go fix` | `simd` |
+| 1.27+ | everything below plus generic methods, nested struct-literal keys, `"uuid"`, `encoding/json/v2`, `strings.CutLast`, 1.27 `go fix` | `simd`; 1.28 (Feb 2027) |
 | 1.26 | `errors.AsType`, `new(expr)`, `go fix` modernizers | generic methods, `"uuid"`, `encoding/json/v2` |
 | 1.25 | `sync.WaitGroup.Go`, `testing/synctest` (stable) | `errors.AsType`, `new(expr)` |
 | 1.24 | `t.Context()`, `b.Loop()`, `omitzero`, `tool` in go.mod, `os.Root`, `strings.SplitSeq` | `WaitGroup.Go` |

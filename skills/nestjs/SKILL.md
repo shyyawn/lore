@@ -37,7 +37,8 @@ No `@nestjs/core`: do not add Nest. Small HTTP: `typescript-idioms`
 
 | Pin | Always use | Not yet |
 | --- | --- | --- |
-| Nest 11.x | that series' APIs; Node 20+ | Nest 12 |
+| Nest 12.x | that series' APIs; Node 20.19+ / 22.12+; Standard Schema pipes | ESM / Vitest / oxlint / Rspack as a drive-by; Nest 13 |
+| Nest 11.x | 11.x APIs; Node 20+ | Nest 12 (`@nestjs/observe`, ESM `nest new` defaults) |
 | Nest 10.x | 10.x docs | bumping to 11 to unlock a line |
 
 Write the modern form for **that** pin. Decorators stay; this is
@@ -78,8 +79,9 @@ with the repo's formatter. Do not add a second one.
   transaction decorator / query runner is a real boundary. Self-call
   on `this` can skip the proxy — extract a call through the
   injected provider.
-- Pipes (class-validator / Zod at the pin) run at the **edge**.
-  Do not `as User` on `req.body`.
+- Pipes (class-validator / Zod / Standard Schema at the pin) run at
+  the **edge**. Do not `as User` on `req.body`. Honor the pipe already
+  there. Nest 12 Standard Schema is not a reason to rip class-validator.
 - Guards are authz **at the handler**. Tenant still belongs in the
   query (`authz-boundaries`).
 - Persisted queues redeliver. Consumers are idempotent
@@ -114,7 +116,7 @@ owns the write. ORM repo / Prisma stay behind that service.
 | Need | Use | Do not add |
 | --- | --- | --- |
 | HTTP | Nest already there | Express next to Nest; a second Nest app |
-| Validation | `ValidationPipe` / the repo's Zod | a second schema lib |
+| Validation | `ValidationPipe` / Standard Schema / the repo's Zod | a second schema lib |
 | ORM | honor TypeORM / Prisma / Drizzle | a second ORM |
 | Queue | honor Bull / the repo's broker | `setTimeout` as the job system |
 | New small server | `typescript-idioms` Hono / `node:http` | Nest as fashion |
@@ -129,7 +131,8 @@ owns the write. ORM repo / Prisma stay behind that service.
 - Swapping `@nestjs/platform-express` for Fastify as a restyle
 - Applying `typescript-idioms` `src/<noun>/` flatten to Nest
   `src/` modules
-- Bumping Nest 10 → 11 to unlock a line
+- Bumping Nest 10 → 11 or 11 → 12 to unlock a line
+- Converting CJS to ESM, or webpack to Rspack, as a restyle
 
 ## Do not
 

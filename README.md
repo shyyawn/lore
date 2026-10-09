@@ -149,15 +149,15 @@ Running an app is separate from this setup: Encore CLI, Temporal CLI (`temporal 
 | [typescript-idioms](skills/typescript-idioms) | Idiomatic TypeScript 5–7 and 2024–2026 layout |
 | [nestjs](skills/nestjs) | Overlay on `typescript-idioms`: Nest pin, pipes/guards, providers vs DB atomicity |
 | [nestjs-app-structure](skills/nestjs-app-structure) | Nest `AppModule` / feature-module layout (coding stays in `nestjs`) |
-| [python-idioms](skills/python-idioms) | Idiomatic Python 3.10–3.14 and 2024–2026 layout |
+| [python-idioms](skills/python-idioms) | Idiomatic Python 3.10–3.15 and 2024–2026 layout |
 | [django](skills/django) | Overlay on `python-idioms`: Django pin, forms vs `save`, bulk vs signals |
 | [django-app-structure](skills/django-app-structure) | Django `manage.py` / apps layout (coding stays in `django`) |
 | [fastapi](skills/fastapi) | Overlay on `python-idioms`: FastAPI pin, `Depends` vs transaction, lifespan |
 | [typescript-unit-tests](skills/typescript-unit-tests) | Overlay on `typescript-idioms`: 2024–2026 TS tests (Vitest / Jest / `node:test`, what to skip) |
 | [e2e-tests](skills/e2e-tests) | When to add browser / device journeys (Playwright web; Expo Maestro). Install official Playwright skills first — [Start here](#start-here-cursor) |
 | [css-idioms](skills/css-idioms) | Idiomatic CSS Baseline 2022–2026 (`@layer`, nesting, view transitions, anchors). Not Sass or Tailwind |
-| [svelte](skills/svelte) | Overlay on the Svelte plugin + `typescript-idioms`: Svelte 5 / Kit 2 pin, experimental default-no |
-| [sveltekit-app-structure](skills/sveltekit-app-structure) | SvelteKit `src/routes` / `$lib` layout (coding stays in `svelte` + the plugin) |
+| [svelte](skills/svelte) | Overlay on the Svelte plugin + `typescript-idioms`: Svelte 5 / Kit 2–3 pin, experimental default-no |
+| [sveltekit-app-structure](skills/sveltekit-app-structure) | SvelteKit `src/routes` / `src/lib` layout (coding stays in `svelte` + the plugin) |
 | [encore-go](skills/encore-go) | Encore.go backends (never F5 / Zed F4; attach config is `git-repo-setup-go`) |
 | [encore-go-app-structure](skills/encore-go-app-structure) | Encore Go package layout |
 | [temporal-go](skills/temporal-go) | Temporal Go SDK |

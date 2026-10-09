@@ -77,6 +77,7 @@ Go `map`.
 | Go sequence | slice | `container/list` is not the default. `container/heap` is a min-heap |
 | JS / TS | `Map` for a dynamic collection; object for a record | `Map` / `Set` insert order (MDN). `shift` is O(n). No stdlib heap |
 | Python 3.7+ `dict` | keyed | insertion order. `list.pop(0)` is O(n); `collections.deque` |
+| Python 3.15+ `frozendict` | immutable keyed; hashable if values are | not a `dict` subclass. Do not bump to unlock it |
 | Python `heapq` | min-heap; `heap[0]` is smallest | do not bump for `heapify_max` (3.14) |
 | sqlc / SQL | `WHERE` / `UNIQUE` | `ORDER BY` / `LIMIT`. Scan order is not a sort |
 

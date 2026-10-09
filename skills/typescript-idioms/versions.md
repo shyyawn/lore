@@ -157,7 +157,8 @@ No public programmatic API. Do not `ts.createProgram` against 7.0. Wait for 7.1
 
 ## 7.1 — only if `typescript` is 7.1+
 
-Draft as of 2026-08. Do **not** emit 7.1-only APIs on a 7.0 install:
+Not yet. Beta slipped past 2026-10-06; stable is planned 2026-11-24.
+Do **not** emit 7.1-only APIs on a 7.0 install:
 
 - New (different) programmatic compiler API. Tools migrate off
   `@typescript/typescript6` when the project's `typescript` is 7.1+ **and**

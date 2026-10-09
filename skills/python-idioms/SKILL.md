@@ -2,12 +2,13 @@
 name: python-idioms
 description: >-
   Writes, restyles, and reviews Python using idioms from Python 3.10
-  through 3.14 (match, X|Y unions, TaskGroup, tomllib, type params,
-  TypeIs, deferred annotations, t-strings, uuid.uuid7) and 2024–2026
-  architecture practices (stdlib-first, pathlib, Protocol at the
-  consumer). Use when generating, editing, reviewing, or modernizing
-  Python; when the user mentions idiomatic Python, 2026 Python,
-  pyproject.toml, requires-python, or matching .python-version.
+  through 3.15 (match, X|Y unions, TaskGroup, tomllib, type params,
+  TypeIs, deferred annotations, t-strings, uuid.uuid7, lazy imports,
+  frozendict, sentinel) and 2024–2026 architecture practices
+  (stdlib-first, pathlib, Protocol at the consumer). Use when
+  generating, editing, reviewing, or modernizing Python; when the
+  user mentions idiomatic Python, 2026 Python, pyproject.toml,
+  requires-python, or matching .python-version.
 ---
 
 # Python 2026
@@ -30,15 +31,16 @@ present. Target that pin. Do not bump Python to unlock an idiom.
 
 | Pin | Always use | Not yet |
 | --- | --- | --- |
-| 3.14+ | everything below plus deferred annotations, `t""` templates, `uuid.uuid7`, `heapq.heapify_max`, `annotationlib` | 3.15 lazy imports, `frozendict`, `sentinel`; free-threaded as the default |
+| 3.15+ | everything below plus `lazy import`, `frozendict`, `sentinel`, `[*xs for xs in groups]` | 3.16; free-threaded as the default; `-X lazy_imports=all` as process default |
+| 3.14 | deferred annotations, `t""` templates, `uuid.uuid7`, `heapq.heapify_max`, `annotationlib` | lazy imports, `frozendict`, `sentinel` |
 | 3.13 | `TypeIs`, TypeVar defaults, `ReadOnly` | deferred annotations as the default; `uuid.uuid7`; `t""` |
 | 3.12 | `type` aliases, `[T]` type params, `@override` | `TypeIs` |
 | 3.11 | `ExceptionGroup` / `except*`, `asyncio.TaskGroup`, `tomllib`, `Self` | PEP 695 syntax |
 | 3.10 | `match`, `X \| Y`, `list[str]`, `zip(..., strict=True)` | `TaskGroup`, `tomllib` |
 
-Free-threaded / no-GIL builds and 3.15 RC APIs are out of scope unless
-the project already enables them. Do not bump to 3.15 (final is not
-this pin).
+Free-threaded / no-GIL builds and the experimental JIT are out of
+scope unless the project already enables them. Do not bump to 3.15
+to unlock `lazy import`.
 
 ## After every Python edit
 
@@ -56,12 +58,14 @@ Do not introduce Black next to it (`git-repo-setup-python`).
 
 | Symptom | Usually means |
 | --- | --- |
+| `lazy import` / `frozendict` / `sentinel` missing | pin is below 3.15. Write to `requires-python`; do not bump |
 | `uuid.uuid7` / `t"..."` / `heapq.heapify_max` missing | pin is below 3.14. Write to `requires-python`; do not bump |
 | `TypeIs` missing | pin is below 3.13. Keep `TypeGuard` |
 | `type Point = tuple[int, int]` syntax error | pin is below 3.12. `Point: TypeAlias = …` |
 | `from tomllib` ImportError | pin is below 3.11. Honor `tomli` if already there |
 | Ruff UP wants `X \| None` and CI is 3.9 | pin is below 3.10. Do not apply that UP rule |
 | `__annotations__` is empty / a function on 3.14 | deferred annotations. `annotationlib.get_annotations` |
+| `SyntaxError` on `lazy import` inside a function | module scope only. Keep the import at the top |
 
 ## Language (3.10 → now)
 
@@ -76,6 +80,15 @@ Do not introduce Black next to it (`git-repo-setup-python`).
   refs. Do not add it on 3.14 — deferred is the default.
 - `t""` (3.14+) only to build a `string.templatelib.Template` for a
   processor. `f""` still formats. Do not log with `t""`.
+- `lazy import` / `lazy from x import y` (3.15+) at **module** scope
+  for a heavy module not always used. Not inside a function, class,
+  or `try`. Not `import *`. Below 3.15, keep the import eager.
+- `frozendict` (3.15+) for an immutable hashable mapping. Not a
+  `dict` subclass. Below 3.15, `MappingProxyType` or a tuple of pairs.
+- `MISSING = sentinel("MISSING")` (3.15+) when `None` is valid data.
+  Compare with `is`. Assign once. Below 3.15, `MISSING = object()`.
+- `[*xs for xs in groups]` (3.15+) to flatten. Nested `for` stays
+  when the body is not a flatten.
 - `pathlib.Path`. No `os.path` join / exists in new code.
 - No mutable defaults (`def f(xs=[])`). No `from x import *`. No
   `# type: List[int]` comments.
@@ -92,6 +105,8 @@ Same instinct as Go ([architecture.md](architecture.md)).
 | Validation at a boundary | Pydantic v2 (or the repo's msgspec) | `cast()` on `request.json`; a second schema lib |
 | Dates | `datetime` + `zoneinfo` | new `pytz` / `arrow` / `pendulum` |
 | IDs | `uuid.uuid4()`; 3.14+ `uuid.uuid7()` (`identity`) | a UUID package on 3.14+ |
+| Immutable map | `frozendict` (3.15+) | a frozen-dict package on 3.15+ |
+| Missing vs `None` | `sentinel("MISSING")` (3.15+), assigned once | `object()` on 3.15+; a sentinel package |
 | TOML read | `tomllib` (3.11+) | new `toml` / `tomli` on 3.11+ |
 | Paths | `pathlib` | `os.path` for new code |
 | CLI | `argparse`; Typer / Click if already there | a new CLI framework beside an existing one |
@@ -146,15 +161,19 @@ temp dirs. Journeys: `e2e-tests` when the UI is a browser.
   `pyproject.toml` + lock
 - `asyncio.gather` without return_exceptions when one failure must cancel
 - `cgi`, `asyncore`, `telnetlib` (removed 3.13)
+- `lazy import` inside a function / class / `try`; `lazy from x import *`
+- `sentinel("MISSING")` called in the function body each time
+- `isinstance(x, dict)` after switching to `frozendict`
 - A new `utils.py` / `helpers.py` grab-bag
-- Free-threaded / `PYTHON_GIL=0` as a drive-by
+- Free-threaded / `PYTHON_GIL=0` / `-X lazy_imports=all` as a drive-by
 
 ## Do not
 
 - Restyle unrelated files, or rewrite comments that already tell the truth.
 - Extract a helper until the third copy.
 - Add Pydantic, FastAPI, or Typer only to look modern.
-- Bump `requires-python` to unlock `uuid.uuid7` or `t""`.
+- Bump `requires-python` to unlock `uuid.uuid7`, `t""`, `lazy import`,
+  `frozendict`, or `sentinel`.
 - Replace Django / Flask / FastAPI / Poetry as a drive-by restyle.
 - Recopy `git-repo-setup-python` recipes here.
 - Recopy `django` / `fastapi` catalogs here.

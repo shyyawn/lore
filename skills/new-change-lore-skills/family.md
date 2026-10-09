@@ -90,15 +90,15 @@ Do not invent a parallel `go-idioms`, a second `encore-go`, a second
 | `customize-cv-linkedin` | workflow overlay | `customize-cv` | Job LinkedIn. Default is no |
 | `go-idioms` | language | — | Go 1.18–1.27 + 2024–2026 flatten layout |
 | `typescript-idioms` | language | — | TypeScript 5–7 + 2024–2026 flatten layout |
-| `python-idioms` | language | — | Python 3.10–3.14 + 2024–2026 flatten layout |
+| `python-idioms` | language | — | Python 3.10–3.15 + 2024–2026 flatten layout |
 | `django` | platform | `python-idioms` | Pin, forms vs `save`, bulk vs signals. Not a DRF dump |
 | `django-app-structure` | app-structure | `django` | `manage.py` / apps. Coding stays in `django` |
 | `fastapi` | platform | `python-idioms` | Pin, `Depends` vs transaction, lifespan. Not a Starlette pin |
 | `typescript-unit-tests` | domain overlay | `typescript-idioms` | Vitest / Jest / `node:test`, what to skip. Journeys stay `e2e-tests`. |
 | `e2e-tests` | workflow / playbook | official Playwright skills (install) | When to add journeys; house locators. Not a Playwright dump. |
 | `css-idioms` | language | — | Baseline 2022–2026 CSS + layers / tokens. Not a Sass or Tailwind fork |
-| `svelte` | platform | `typescript-idioms` + Svelte plugin | Pin, experimental default-no, `$app/state`. Not a fork of the plugin |
-| `sveltekit-app-structure` | app-structure | `svelte` | `src/routes` / `$lib`. Coding stays in `svelte` + plugin |
+| `svelte` | platform | `typescript-idioms` + Svelte plugin | Pin, experimental default-no, `$app/state`, `#lib` on Kit 3. Not a fork of the plugin |
+| `sveltekit-app-structure` | app-structure | `svelte` | `src/routes` / `src/lib`. Coding stays in `svelte` + plugin |
 | `go-100-mistakes-avoid` | domain overlay | `go-idioms` | Still-in-force mistakes. Not language-fixed rows. |
 | `go-unit-tests` | domain overlay | `go-idioms` | Tables, synctest, fuzz, what to skip. Encore runner stays `encore-go`. |
 | `go-backend` | domain overlay | `go-idioms` | Inside a service. sqlc default; honor GORM. Encore still owns process layout. |
@@ -120,9 +120,9 @@ Stop-and-follow (already in the tree → that skill, not a new one):
 | `encore.app` | `encore-go` + `encore-go-app-structure` (not `go-idioms` `cmd/`) |
 | `go.temporal.io/sdk` without `encore.app` | `temporal-go` + `temporal-go-app-structure` |
 | Both | `encore-temporal-go-app-structure` |
-| `svelte.config.*` + `@sveltejs/kit` | `svelte` + `sveltekit-app-structure` |
+| `@sveltejs/kit` (`vite.config` `sveltekit()` or `svelte.config.*`) | `svelte` + `sveltekit-app-structure` |
 | `svelte.config.*` without Kit | `svelte` (Vite). Do not add Kit as a drive-by |
-| `encore.app` + `svelte.config.*` | Encore skills for the API; `svelte` + `sveltekit-app-structure` for the UI; journeys: `e2e-tests` |
+| `encore.app` + Svelte UI | Encore skills for the API; `svelte` + `sveltekit-app-structure` for the UI; journeys: `e2e-tests` |
 | `expo` in `package.json` | Official `expo/skills` (install — README **Start here**). Tests: `typescript-unit-tests` + `jest-expo`; journeys: `e2e-tests`. Do not fork into `skills/` |
 | `next` in `package.json` | Project `AGENTS.md` + bundled `next` docs. Workflows: official `vercel/next.js` skills. Performance: `vercel-react-best-practices`. Look: `frontend-design`. Audit: `web-design-guidelines`. Tests: `typescript-unit-tests` + pin Testing guide; journeys: `e2e-tests`. Do not fork retired `next-skills` |
 | web `react` without `next` or `expo` | Official `vercel-react-best-practices`. Look: `frontend-design`. Audit: `web-design-guidelines`. Tests: `typescript-unit-tests`. Do not flatten a Vite `src/` into Next `app/` |
@@ -193,7 +193,7 @@ here too.
    | Three Dots Labs Wild Workouts **DDD Lite** articles | Aggregates, VOs, events as values, Get/Save | `app/` / `domain/` / `adapters/`, Watermill, Firebase |
    | kubernetes `go.work` + `staging/` | Lockstep publish siblings | Copy unless you actually publish |
    | github/gitignore, Lefthook, mise, just docs | File bodies and pin commands | A second hook runner |
-   | Svelte `kit/project-structure`, `sv create` | `src/routes`, `$lib`, `$lib/server` | Plugin runes catalog; Kit 3 `@next` trees |
+   | Svelte `kit/project-structure`, `sv create` | `src/routes`, `src/lib`, `#lib` on Kit 3 | Plugin runes catalog; Kit 2 `$lib` copied onto a 3.x pin |
 | web.dev Baseline, MDN CSS | Baseline-gated nesting, color, motion, anchors | A Sass 7-1 tree; a Tailwind encyclopedia |
 
    A playbook: name the method (C4, ADR template, a named case study).
@@ -243,7 +243,7 @@ pass on those names.
 | This repo `css-idioms` | Baseline-gated CSS | A Sass 7-1 dump; a Tailwind fork; Chromium-only `if()` as default |
 | Encore / Temporal / Svelte Cursor plugins | Live MCP, official vendor how-tos | `npx add-skill` of the same vendor |
 | Svelte plugin | Runes, autofixer, live docs | A lore `svelte-core-bestpractices` |
-| This repo `svelte` / `sveltekit-app-structure` | Pin, experimental default-no, Kit tree | Kit 3 `@next`; a runes catalog |
+| This repo `svelte` / `sveltekit-app-structure` | Pin, experimental default-no, Kit tree | A runes catalog; Kit 3 APIs on a 2.x pin |
 | `conventional-commit-message` | Commit **format** | A lore fork of its type table |
 | Official `expo/skills` | Expo / RN-with-Expo pin, Router tree, native UI, EAS | A lore `expo-overview` or `expo-router` |
 | Official `frontend-design` | Web look / anti-slop | A lore fork; Expo / RN screens (use `expo/skills`) |

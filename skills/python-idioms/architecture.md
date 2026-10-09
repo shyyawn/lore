@@ -13,11 +13,13 @@ The stdlib closed the gaps that used to justify a starter kit of deps:
 - 3.12 `type` / `[T]` / `@override`
 - 3.13 `TypeIs`
 - 3.14 deferred annotations, `t""`, `uuid.uuid7`
+- 3.15 `lazy import`, `frozendict`, `sentinel`, unpacking in
+  comprehensions
 
 Add a package when it does something the standard library will not (a
 database driver, OpenTelemetry, Pydantic at a trust boundary, httpx for
 HTTP). Do not add a second library for paths, TOML reads, time zones,
-or UUID on 3.14+.
+UUID on 3.14+, or a frozen map / sentinel on 3.15+.
 
 Django / FastAPI / Flask / Typer stay if the project already has them.
 Do not replace them as a drive-by restyle. Do not introduce FastAPI for

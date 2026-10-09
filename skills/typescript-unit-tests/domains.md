@@ -47,7 +47,7 @@ component test is earned.
   not `innerHTML`.
 - Bindings / context / snippets: a wrapper component for that test
   (Testing Library examples).
-- Server modules (`$lib/server`, `*.server.ts`): Node project. Do not
+- Server modules (`src/lib/server`, `*.server.ts`): Node project. Do not
   import them from a jsdom / browser project.
 - Kit `load` / actions: test the function. Do not mount `+page.svelte`
   to prove routing.

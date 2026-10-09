@@ -39,11 +39,12 @@ Testing guide (pin), Expo `jest-expo`. Not their trees.
 | `encore.app` + TypeScript | `encore test` (plugin). Not Vitest of generated client |
 | `next` in `package.json` | This skill + pin Testing guide. Async RSC: `e2e-tests` |
 | `expo` in `package.json` | This skill + `jest-expo`. Native journeys: `e2e-tests` |
-| `svelte.config.*` | This skill for tables. Setup: `npx sv add vitest` |
+| `@sveltejs/kit` / `svelte.config.*` | This skill for tables. Setup: `npx sv add vitest` |
 
 | `vitest` | Always use | Not yet |
 | --- | --- | --- |
-| 4.x | `test.projects`, `provider: playwright()` from `@vitest/browser-playwright`, `import { … } from 'vitest/browser'` | `provider: 'playwright'`, `@vitest/browser/context` in new config |
+| 5.x | everything in 4.x plus `vi.when`, `clearMocks` default on, await `resolves`/`rejects` | Vitest 6; `provider: 'playwright'` string |
+| 4.x | `test.projects`, `provider: playwright()` from `@vitest/browser-playwright`, `import { … } from 'vitest/browser'` | `vi.when`; `provider: 'playwright'`, `@vitest/browser/context` in new config |
 | 3.2–3.x | `test.projects`, `provider: 'playwright'`, `@vitest/browser` | 4.x factory provider |
 | 3.0–3.1 | The `workspace` file the repo already has | Renaming it as a drive-by |
 | none, new Vite / Svelte / Next app | Add Vitest. Honor the lockfile's major if a parent already pins it | Jest |
@@ -51,7 +52,8 @@ Testing guide (pin), Expo `jest-expo`. Not their trees.
 | none, zero-dep Node lib | `node:test` | Vitest as a drive-by |
 | Jest already the suite | Honor Jest (`jest.fn`, `jest.useFakeTimers`) | A Vitest migrate |
 
-Do not emit Vitest 4 provider factories on a 3.x pin.
+Do not emit Vitest 5 APIs on a 4.x pin. Do not emit Vitest 4 provider
+factories on a 3.x pin.
 
 ## What this skill owns
 
@@ -137,8 +139,9 @@ Fix in place. Do not add comments that restate the table `name`.
 | Passes alone, fails in the full run | Shared mock, unreset timer, or import-order state. |
 | Flaky around a timer / `setTimeout` | Real clock. `vi.useFakeTimers`. |
 | `Cannot find name 'describe'` after a 6.0/7.0 bump | `types` defaults to `[]`. List the runner types, never `"*"`. |
-| `provider: 'playwright'` fails on Vitest 4 | Factory provider. `@vitest/browser-playwright`. |
+| `provider: 'playwright'` fails on Vitest 4 / 5 | Factory provider. `@vitest/browser-playwright`. |
 | `undefined: playwright` in vitest config | 3.x pin. Keep the string provider. |
+| `vi.when` missing / `expect(p).resolves` fails unawaited | 5.x API or 5.x strict await. Stay on 4.x `mockImplementation`; await the assertion |
 | Encore: panic / missing runtime | `vitest` on an Encore package. `encore test`. |
 | jsdom missing `navigation` / layout | Component needs a real browser, or this is an e2e journey. |
 | jsdom / Vitest fails on an `async` Server Component | Official Next: e2e. `e2e-tests`. |
@@ -162,7 +165,9 @@ Fix in place. Do not add comments that restate the table `name`.
 - jsdom tests of `async` Server Components
 - Flattening Next / Expo `app/` so a test looks "idiomatic"
 - Bare React Native / Detox unasked
-- Bumping `vitest` to unlock a 4.x line
+- Bumping `vitest` to unlock a 4.x or 5.x line
+- `expect(promise).resolves` without `await` on Vitest 5
+- `vi.when` on a 4.x pin
 
 ## Do not
 

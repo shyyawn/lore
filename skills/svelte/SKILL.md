@@ -2,10 +2,10 @@
 name: svelte
 description: >-
   Overlay on the official Svelte plugin and typescript-idioms: pin Svelte 5
-  and SvelteKit 2, experimental default-no, $app/state not $app/stores.
-  Use when generating, editing, reviewing Svelte or SvelteKit; when the
-  user mentions Svelte, SvelteKit, .svelte, runes, $app/state, remote
-  functions, or svelte.config.
+  and SvelteKit 2 or 3, experimental default-no, $app/state not $app/stores,
+  #lib on Kit 3. Use when generating, editing, reviewing Svelte or
+  SvelteKit; when the user mentions Svelte, SvelteKit, .svelte, runes,
+  $app/state, #lib, remote functions, svelte.config, or vite sveltekit().
 ---
 
 # Svelte 2026
@@ -23,13 +23,15 @@ Sources: official Svelte 5 / SvelteKit docs via the plugin MCP. Not
 
 ## First step
 
-1. Read `package.json` (`svelte`, `@sveltejs/kit`) and `svelte.config.js`
-   / `svelte.config.ts`. Target those pins. Do not bump them.
+1. Read `package.json` (`svelte`, `@sveltejs/kit`) and the app config:
+   Kit 3 `vite.config.*` (`sveltekit()`); Kit 2 / Vite-only
+   `svelte.config.*`. Target those pins. Do not bump them.
 2. `.svelte` / `.svelte.ts` / `.svelte.js`: `svelte-file-editor` and the
    plugin MCP. This file does not restyle runes.
-3. Honor `compilerOptions.experimental.async` and
-   `kit.experimental.remoteFunctions` if they are already on. Default is
-   **no** — do not enable them as a drive-by.
+3. Honor `experimental.async` / `remoteFunctions` if they are already
+   on (Kit 3: `sveltekit({ compilerOptions, experimental })`; Kit 2:
+   `svelte.config`). Default is **no** — do not enable them as a
+   drive-by.
 
 Vite + `svelte.config` and no `@sveltejs/kit`: stay Vite. Do not add
 SvelteKit unless asked.
@@ -41,10 +43,10 @@ the UI. No combined skill yet.
 
 | Own | Leave |
 | --- | --- |
-| Pin, experimental default-**no**, `$app/state` | Runes, snippets, `{@attach}` (plugin) |
+| Pin, experimental default-**no**, `$app/state`, `#lib` vs `$lib` | Runes, snippets, `{@attach}` (plugin) |
 | Stop-and-follow `svelte-file-editor` | Formatter / hooks / `launch.json` (`git-repo-setup-typescript`) |
-| Kit 3 `@next` is **Not yet** | TypeScript language (`typescript-idioms`) |
-| | `src/routes` / `$lib` (`sveltekit-app-structure`) |
+| Svelte 6 is **Not yet** | TypeScript language (`typescript-idioms`) |
+| | `src/routes` / `src/lib` (`sveltekit-app-structure`) |
 | | Unit tests (`typescript-unit-tests`); journeys (`e2e-tests`) |
 
 ## Pin
@@ -53,8 +55,9 @@ the UI. No combined skill yet.
 | --- | --- | --- |
 | `svelte` 5.x | Runes (plugin). `createContext` on 5.40+ | Svelte 6 (async flag drops there) |
 | 5.36+ and `experimental.async` already on | `await` in components, `hydratable` | Turning the flag on |
-| `@sveltejs/kit` 2.x | `$app/state` (2.12+), `load`, form actions | Kit 3 `@next` (`$app/manifest`, `refreshAll`, `goto({ state })`) |
-| Kit 2.27+ and `remoteFunctions` already on | Remote functions | Turning the flag on |
+| `@sveltejs/kit` 3.x | `#lib`, config on `sveltekit()` in `vite.config`, `$app/state`, `$app/env`, `$app/manifest` | Svelte 6; turning remote-functions / async flags on |
+| `@sveltejs/kit` 2.x | `$lib`, `svelte.config`, `$app/state` (2.12+), `load`, form actions | Kit 3 APIs (`#lib`, `$app/manifest`, config only in the Vite plugin) |
+| `remoteFunctions` already on (2.27+ / 3.x) | Remote functions | Turning the flag on |
 
 Write the modern form the first time. Do not emit Svelte 4 and wait.
 
@@ -75,7 +78,8 @@ Format with the repo's formatter. Do not add a second one.
 | --- | --- |
 | `await` in markup / `$derived` fails | Flag is off. Use `{#await}` or `load`. Do not enable `experimental.async` as a drive-by |
 | `$app/stores` types or no updates | Kit 2.12+. Switch to `$app/state` |
-| Kit 3 API on a 2.x pin | **Not yet.** Stay on 2.x docs |
+| `#lib` / `$app/manifest` / no `svelte.config` on a 2.x pin | Kit 3 API. Stay on 2.x (`$lib`, `svelte.config`) |
+| `$lib` / leftover `svelte.config.js` on a 3.x pin | Kit 3 is `#lib` + `sveltekit()` in `vite.config`. Do not add a config file back |
 | Svelte templates fail on TypeScript 7.0 | No compiler API until 7.1. Hatch: `typescript-idioms` |
 
 ## Hard rules
@@ -83,7 +87,9 @@ Format with the repo's formatter. Do not add a second one.
 - Install the Svelte plugin (`/add-plugin svelte`). Other agents:
   `make install-vendor-skills`. Do not copy its skills into this repo.
 - New code is **runes**. The plugin owns the catalog.
-- Kit 2.12+: `import { page } from '$app/state'`. Not `$app/stores`.
+- Kit 2.12+ / 3.x: `import { page } from '$app/state'`. Not `$app/stores`.
+- Kit 3: `import … from '#lib/…'` (and `#lib/server`). Kit 2: `$lib`.
+  Do not rewrite `$lib` on a 2.x pin.
 - Shared UI state: `createContext` or a `$state` class. Not `writable()`
   in new code.
 - Forms: form actions. A new `+server` route is for webhooks and
@@ -94,7 +100,8 @@ Format with the repo's formatter. Do not add a second one.
 | Need | Use | Do not add |
 | --- | --- | --- |
 | Runes / snippets / attach | Plugin + MCP | A lore runes catalog |
-| Page / nav state (Kit 2.12+) | `$app/state` | `$app/stores` |
+| Page / nav state (Kit 2.12+ / 3) | `$app/state` | `$app/stores` |
+| Shared modules | `#lib` on Kit 3; `$lib` on Kit 2 | `$lib` on a 3.x pin; `#lib` on a 2.x pin |
 | Shared UI state | `createContext`, `$state` class | `writable()` / `readable()` in new code |
 | Async UI | `{#await}` or `load` | `experimental.async` as a drive-by |
 | Mutations from the page | Form actions | A REST `+server` for a `<form>` |
@@ -104,12 +111,13 @@ Format with the repo's formatter. Do not add a second one.
 
 - `export let`, `on:click`, `<slot>`, `$:`, `$$props` / `$$restProps`
 - `$app/stores` on Kit 2.12+
-- `compilerOptions.experimental.async` or `kit.experimental.remoteFunctions`
-  unless the config already has them
-- Kit 3 `@next` APIs on a 2.x pin
+- `experimental.async` or `remoteFunctions` unless the config already
+  has them
+- Kit 3 APIs (`#lib`, `$app/manifest`, config-only-in-Vite) on a 2.x pin
+- `$lib` or a new `svelte.config.js` on a 3.x pin
 - A fork of `svelte-core-bestpractices` under `skills/`
 - `writable()` as the default shared-state tool
-- Bumping `svelte` / `@sveltejs/kit` to unlock a line
+- Bumping `svelte` / `@sveltejs/kit` 2 → 3 to unlock a line
 
 ## Do not
 

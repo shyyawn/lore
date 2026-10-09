@@ -49,7 +49,8 @@ Nest app that has `AppModule`.
 
 | Situation | Layout |
 | --- | --- |
-| New app | Official `nest new` tree |
+| New app | Official `nest new` tree. Nest 12 may generate ESM / Vitest / Rspack — honor it |
+| Existing Nest 11 CJS | Keep CJS. Do not retrofit ESM / Vitest / oxlint |
 | One domain | `AppModule` + one feature module |
 | Several domains | one module per noun under `src/` |
 | Shared auth / config | a shared / core module, imported once |
