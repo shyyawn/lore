@@ -22,10 +22,14 @@ Add a crate when it does something the standard library will not (a
 database driver, serde, tokio, axum, thiserror). Do not add a second
 library for lazy init, format, or iterators.
 
-axum / actix / clap / Diesel stay if the project already has them. Do
-not replace them as a drive-by restyle. Do not introduce axum for a
-40-line CLI. Runtime: `rust-tokio`. HTTP: `rust-axum`. Service
-internals: `rust-backend`. Layout of many crates: `rust-mono-repo`.
+axum / actix / clap / Diesel / Tauri / egui / GPUI stay if the
+project already has them. Do not replace them as a drive-by
+restyle. Do not introduce axum or Tauri for a 40-line CLI.
+Runtime: `rust-tokio`. HTTP: `rust-axum`. Webview desktop:
+`rust-tauri`. Native tool UI: `rust-egui`. GPUI: `rust-gpui`.
+Widgets: `rust-gpui-kit`.
+Service internals: `rust-backend`. Layout of many crates:
+`rust-mono-repo`.
 
 ## Layout
 
@@ -69,9 +73,9 @@ main → http or cli → <domain>
 <domain> → std / vendor SDK only
 ```
 
-Domain modules must compile without axum, clap, or sqlx types. Config
-that is just "how we dial" belongs next to the client, not under the
-CLI.
+Domain modules must compile without axum, clap, sqlx, tauri, egui,
+gpui, or gpui_kit types. Config that is just "how we dial" belongs
+next to the client, not under the CLI.
 
 ## Components
 
@@ -116,6 +120,14 @@ recipes: `rust-backend` `internals.md`. Pin, `Router`, extractors:
 
 Identity stays an argument. Do not fish it out of an extension the
 domain has to know about.
+
+## Desktop (when you add one)
+
+Webview (Svelte / other web UI in a native shell): `rust-tauri`.
+Tree: `rust-tauri-app-structure`. Native tool UI: `rust-egui`.
+Zed-like retained UI: `rust-gpui` (default is **no** on a new
+tool). Widgets: `rust-gpui-kit`. Honor iced / Relm4 / Slint /
+Dioxus desktop if already there. Do not restyle them.
 
 ## Logging
 

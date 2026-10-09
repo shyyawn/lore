@@ -22,9 +22,11 @@ Full catalogs: [versions.md](versions.md) (1.56→now),
 [modernizers.md](modernizers.md) (`cargo fix` / clippy),
 [architecture.md](architecture.md) (2024–2026 structure). Kit:
 `git-repo-setup-rust`. Tests: `rust-unit-tests`. Runtime: `rust-tokio`.
-HTTP: `rust-axum`. Service internals: `rust-backend`. Aggregates:
-`rust-ddd`. More than one package: `rust-mono-repo`. Collections:
-`choose-collections`. Keys: `identity`.
+HTTP: `rust-axum`. Webview desktop: `rust-tauri`. Native tool UI:
+`rust-egui`. GPUI: `rust-gpui`. Widgets: `rust-gpui-kit`. Service
+internals: `rust-backend`. Aggregates: `rust-ddd`. More than one
+package: `rust-mono-repo`. Collections: `choose-collections`.
+Keys: `identity`.
 
 ## First step
 
@@ -122,6 +124,9 @@ Same instinct as Go ([architecture.md](architecture.md)).
 | DB | sqlx; honor Diesel / SeaORM | sqlx next to Diesel |
 | Log | `tracing` | `println` in libraries; new `log` + `env_logger` next to tracing |
 | CLI | `clap` derive; honor `argh` / `pico-args` | a new CLI crate beside an existing one |
+| Desktop (webview) | `rust-tauri` (Tauri 2); honor Dioxus desktop | Electron; Tauri 3 alpha; a second shell |
+| Desktop (tool UI) | `rust-egui` (eframe); honor iced / Relm4 / Slint | restyle them to egui |
+| Desktop (Zed-like) | `rust-gpui`; widgets `rust-gpui-kit` | GPUI as fashion on a new tool |
 | Serialize | `serde` | hand-rolled JSON next to serde |
 | Async runtime | `rust-tokio`; honor `async-std` / `smol` | a second runtime |
 
@@ -132,7 +137,8 @@ No `utils/`, `helpers/`, `common/`, `domain/` / `usecase/` /
 `git-repo-setup-rust`. Do not recopy it.
 
 - Name modules for what they **are**.
-- One-way imports: domain must not import axum, clap, or sqlx types.
+- One-way imports: domain must not import axum, clap, sqlx, tauri,
+  egui, gpui, or gpui_kit types.
 - Traits at the **consumer**, methods that consumer needs. Do not
   export a 20-method trait "for mockall".
 - Construct clients in `main` and pass them down. No
@@ -181,6 +187,8 @@ How to write them: `rust-unit-tests`. Kit runner:
 - Extract a helper until the third copy.
 - Add generics, trait objects, or `async` only to look modern.
 - Bump `rust-version` or `edition` to unlock a line.
-- Replace axum / actix / Diesel / clap as a drive-by restyle.
-- Recopy `git-repo-setup-rust`, `rust-tokio`, `rust-axum`, or
+- Replace axum / actix / Diesel / clap / Tauri / egui / GPUI as a
+  drive-by restyle.
+- Recopy `git-repo-setup-rust`, `rust-tokio`, `rust-axum`,
+  `rust-tauri`, `rust-egui`, `rust-gpui`, `rust-gpui-kit`, or
   `rust-backend` catalogs here.

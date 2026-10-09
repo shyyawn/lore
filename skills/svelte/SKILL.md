@@ -19,7 +19,7 @@ Sources: official Svelte 5 / SvelteKit docs via the plugin MCP. Not
 `svelte-core-bestpractices`. Layout: `sveltekit-app-structure`. Kit:
 `git-repo-setup-typescript`. Tests: `typescript-unit-tests`. Journeys:
 `e2e-tests` (`npx sv add vitest` / `playwright`). CSS in `<style>`:
-`css-idioms`.
+`css-idioms`. Desktop shell: `rust-tauri`.
 
 ## First step
 

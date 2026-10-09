@@ -89,8 +89,11 @@ README: why this crate, `cargo add`, one example. rustdoc: how, with
 intra-doc links. Default is **two** texts. Do not
 `#![doc = include_str!("../README.md")]` unless the crate is tiny and
 the README has no GitHub-only images. Coding: `rust-idioms`. Runtime:
-`rust-tokio`. HTTP: `rust-axum`. Layout: `rust-idioms`
-`architecture.md`. Workspace: `rust-mono-repo`. Every
+`rust-tokio`. HTTP: `rust-axum`. Webview desktop: `rust-tauri`.
+Native tool UI: `rust-egui`. GPUI: `rust-gpui`. Widgets:
+`rust-gpui-kit`. Layout:
+`rust-idioms` `architecture.md` (Tauri tree:
+`rust-tauri-app-structure`). Workspace: `rust-mono-repo`. Every
 exported name has a rustdoc line. Package / crate docs set the story.
 
 ## Docs site already there

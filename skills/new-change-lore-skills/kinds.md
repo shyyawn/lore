@@ -11,8 +11,8 @@ pipeline.
 | Authoring | this skill | `voice.md`, `kinds.md`, `family.md` |
 | Workflow / playbook | `create-readme-and-other-markdown-documentation` (also `e2e-tests`, staff playbooks, `requirement-to-architecture-to-design`, `customize-cv`) | create-readme: `files.md`, `readme.md`, `english.md`, `stacks.md`; staff: `types.md`, `collections.md`, `algorithms.md`, `stages.md`; customize-cv: `ats.md`, `tone.md`, `variants.md`, `cover.md`, `career.md` |
 | Language idiom | `go-idioms`, `typescript-idioms`, `python-idioms`, `rust-idioms`, `css-idioms` | `versions.md`, `modernizers.md`, `architecture.md` |
-| Platform coding | `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs`, `rust-tokio`, `rust-axum` | Encore/Temporal catalogs; `svelte`: none (plugin owns runes); django/fastapi/nestjs/rust-tokio/rust-axum: none |
-| App-structure | `encore-go-app-structure`, `temporal-go-app-structure`, `sveltekit-app-structure`, `django-app-structure`, `nestjs-app-structure` | usually none — trees live in SKILL.md |
+| Platform coding | `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`, `nestjs`, `rust-tokio`, `rust-axum`, `rust-tauri`, `rust-egui`, `rust-gpui`, `rust-gpui-kit` | Encore/Temporal catalogs; `svelte`: none (plugin owns runes); django/fastapi/nestjs/rust-tokio/rust-axum/rust-tauri/rust-egui/rust-gpui/rust-gpui-kit: none |
+| App-structure | `encore-go-app-structure`, `temporal-go-app-structure`, `sveltekit-app-structure`, `django-app-structure`, `nestjs-app-structure`, `rust-tauri-app-structure` | usually none — trees live in SKILL.md |
 | Combined stack | `encore-temporal-go-app-structure` | none — seam + division of labor in SKILL.md |
 | Hub kit | `git-repo-setup` | `files.md`, `gitconfig.md`, `debug.md` |
 | Language overlay on hub | `git-repo-setup-go` / `-typescript` / `-python` / `-rust` | overlay `debug.md` (the JSON) |
@@ -27,7 +27,9 @@ under `typescript-idioms` + the plugin, not under `go-idioms`. Django
 and FastAPI hang under `python-idioms`. Nest hangs under
 `typescript-idioms`. Rust hangs under `rust-idioms`, not under
 `go-idioms`. Tokio / axum hang under `rust-idioms` (`rust-tokio`,
-`rust-axum`). Career copy hangs under `customize-cv`.
+`rust-axum`). Tauri / egui / GPUI hang under `rust-idioms`
+(`rust-tauri`, `rust-egui`, `rust-gpui`, `rust-gpui-kit`). Career
+copy hangs under `customize-cv`.
 
 ## Three lists
 
@@ -93,7 +95,8 @@ the pin. `architecture.md` is 2024–2026 structure, not hexagonal fashion.
 ## Platform coding
 
 Open: `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`,
-`nestjs`, `rust-tokio`, or `rust-axum`.
+`nestjs`, `rust-tokio`, `rust-axum`, `rust-tauri`, `rust-egui`,
+`rust-gpui`, or `rust-gpui-kit`.
 
 - Follow the language skill, then **overrides** on named axes (Encore:
   layout, HTTP, log, tests; Temporal workflows: no `slog` / `go` /
@@ -102,7 +105,10 @@ Open: `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`,
   transaction, lifespan; Nest: pipes vs DB atomicity — Nest
   **decorators** override `typescript-idioms` `experimentalDecorators`;
   Tokio: spawn vs `JoinSet`, mutex-across-await; Axum: extractors vs
-  `Extension`, `serve` vs 0.6 `Server`).
+  `Extension`, `serve` vs 0.6 `Server`; Tauri: capabilities vs 1.x
+  allowlist; egui: `App::ui` vs `update`; GPUI: crates.io vs Zed git;
+  GPUI Kit: `gpui-kit` vs a second `gpui` pin, `init` vs skip,
+  `open_window` wraps `Root`).
   Bidirectional: language `architecture.md` points at the platform
   skill for that layout.
 - **Hard rules** (compiler / runtime), not a defaults table.
@@ -118,7 +124,8 @@ Open: `encore-go`, `temporal-go`, `svelte`, `django`, `fastapi`,
 ## App-structure
 
 Open: `encore-go-app-structure` or `sveltekit-app-structure` (also
-`django-app-structure`, `nestjs-app-structure`). Coding
+`django-app-structure`, `nestjs-app-structure`,
+`rust-tauri-app-structure`). Coding
 idioms stay in the sibling coding skill. This file is layout and
 package / route boundaries.
 
@@ -129,7 +136,8 @@ package / route boundaries.
 - **Do not**: restyle a working flat app into the large tree as a
   drive-by. Apply `go-idioms` `cmd/` to Encore HTTP,
   `typescript-idioms` `src/<noun>/` to `src/routes` or Nest `src/`,
-  or `python-idioms` `src/<name>/` to Django `startproject`.
+  `python-idioms` `src/<name>/` to Django `startproject`, or
+  `rust-idioms` repo-root `src/main.rs` to Tauri `src-tauri/`.
 
 If `go.temporal.io/sdk` is already in an Encore app, **stop** and follow
 `encore-temporal-go-app-structure`. Do not duplicate that seam here.

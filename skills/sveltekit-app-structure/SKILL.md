@@ -34,8 +34,11 @@ drive-by.
 
 `encore.app` in the same workspace: Encore owns HTTP APIs. This tree is
 the UI. Call `encore gen client`. Do not put `//encore:api` here. No
-combined skill yet. Several `package.json` / `pnpm-workspace.yaml`:
-`typescript-mono-repo`. This file stays the Kit app.
+combined skill yet. `tauri.conf.json` / `src-tauri/`: this tree is
+still the UI. Shell: `rust-tauri` / `rust-tauri-app-structure`. Do
+not put `+page.svelte` under `src-tauri/`. Several `package.json` /
+`pnpm-workspace.yaml`: `typescript-mono-repo`. This file stays the
+Kit app.
 
 ## Hard rules
 
